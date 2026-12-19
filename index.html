@@ -1879,7 +1879,7 @@ function init(){
 /* ===== Sinkronisasi antarperangkat (opsional, lewat akun Supabase milikmu sendiri) =====
    Data tetap disimpan di perangkat. Jika sinkronisasi dinyalakan, salinannya juga disimpan di
    tabel pacepath_data pada proyek Supabase yang kamu buat, dilindungi aturan satu baris per akun. */
-const SYNC_DEFAULT={url:'__SYNC_URL__',key:'__SYNC_KEY__'};
+const SYNC_DEFAULT={url:'https://dnzlrdvmqrdngbmwanyf.supabase.co',key:'sb_publishable_xbV7Zn7dzP_VShInL6Fang_znOPfM3f'};
 const SKEY='pacepath.sync',SBASE='pacepath.syncbase';
 function loadSY(){try{return JSON.parse(localStorage.getItem(SKEY))||{};}catch(e){return {};}}
 let SY=loadSY(),syBusy=false,syTimer=0,syMsg='',syErr=false;
