@@ -434,6 +434,9 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 :root[data-theme="dark"] .calc-note,:root[data-theme="dark"] .sub,:root[data-theme="dark"] .date{color:#C9D7F2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{color:#fff}:root:not([data-theme="light"]) .calc-note,:root:not([data-theme="light"]) .sub,:root:not([data-theme="light"]) .date{color:#C9D7F2}}
 
+.sy-line{margin:0 0 4px;font-size:15px;word-break:break-all}
+.calc-note.bad{color:var(--danger);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -567,7 +570,7 @@ const EN_D={
 "Tampilan dan suara":"Look and sound","Otomatis":"Auto","Terang":"Light","Gelap":"Dark","Suara dan getar saat mulai dan selesai":"Sound and vibration on start and finish","Hanya bunyi singkat, tanpa notifikasi.":"Just a short beep, no notification.","Pengingat":"Reminders","Tambah":"Add",
 "Pengingat berbunyi saat PacePath terbuka. Notifikasi sistem hanya dikirim bila kamu mengizinkannya, dan aplikasi web tidak bisa mengingatkan saat tertutup. Untuk itu, pakai alarm bawaan ponsel. Status:":"Reminders ring while PacePath is open. System notifications are only sent if you allow them, and a web app cannot remind you when closed. For that, use your phone's built-in alarm. Status:",
 "belum diatur":"not set","notifikasi diizinkan":"notifications allowed","notifikasi ditolak, hanya di dalam aplikasi":"notifications denied, in-app only","hanya di dalam aplikasi":"in-app only","Uji pengingat sekarang":"Test reminder now",
-"Data dan privasi":"Data and privacy","Semua data tersimpan di perangkat ini saja. PacePath tidak mengirim atau membagikan data pribadimu.":"All data stays on this device. PacePath does not send or share your personal data.","Izin lokasi tidak diminta. Izin notifikasi hanya diminta saat kamu menyalakan pengingat.":"Location permission is never requested. Notification permission is only asked when you turn on a reminder.",
+"Data dan privasi":"Data and privacy","Data tersimpan di perangkat ini. PacePath tidak membagikan data pribadimu. Salinan hanya dikirim ke akun Supabase milikmu jika kamu menyalakan sinkronisasi.":"Data is stored on this device. PacePath does not share your personal data. A copy is only sent to your own Supabase account if you turn on syncing.","Izin lokasi tidak diminta. Izin notifikasi hanya diminta saat kamu menyalakan pengingat.":"Location permission is never requested. Notification permission is only asked when you turn on a reminder.",
 "Ekspor data (salin JSON atau CSV)":"Export data (copy JSON or CSV)","Pulihkan dari hasil ekspor":"Restore from an export","Hapus semua data saya":"Delete all my data","Pencatat dan pendamping latihan harianmu. Versi 1.0":"Your daily workout logger and companion. Version 1.0",
 "PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan. Tips: buka tautan ini di Chrome Android, lalu pilih menu ⋮ → Tambahkan ke layar utama agar terbuka seperti aplikasi.":"PacePath is not a medical tool and does not replace advice from a health professional. Tip: open this link in Chrome on Android, then choose menu ⋮ → Add to Home screen to open it like an app.",
 "Siapa namamu?":"What's your name?","Dipakai untuk sapaan di Beranda. Boleh dikosongkan.":"Used for the greeting on Home. You can leave it empty.","Nama panggilan":"Nickname","Nama":"Name","Nama disimpan.":"Name saved.",
@@ -578,7 +581,7 @@ const EN_D={
 "Pulihkan data":"Restore data","Tempel teks JSON hasil ekspor PacePath. Semua data saat ini akan diganti.":"Paste the JSON text exported from PacePath. All current data will be replaced.","Periksa dan pulihkan":"Check and restore","Teks bukan JSON yang valid. Pastikan seluruh hasil ekspor tertempel, dari { sampai }.":"The text is not valid JSON. Make sure the whole export is pasted, from { to }.","Data tidak dikenali. Gunakan hasil ekspor JSON dari PacePath.":"Data not recognized. Use a JSON export from PacePath.","Ganti semua data?":"Replace all data?","Pulihkan":"Restore",
 "Hapus semua data?":"Delete all data?","Semua latihan, program, target, dan pengingat di perangkat ini akan dihapus permanen. Tindakan ini tidak bisa diurungkan. Ekspor dulu jika perlu.":"All workouts, programs, goals and reminders on this device will be permanently deleted. This cannot be undone. Export first if needed.","Ketik HAPUS untuk melanjutkan":"Type HAPUS to continue","Hapus semuanya":"Delete everything","Hapus semua data":"Delete all data","Ketik HAPUS dulu untuk memastikan.":"Type HAPUS first to confirm.","Semua data sudah dihapus.":"All data has been deleted.",
 "Beralih ke tema terang":"Switch to light theme","Beralih ke tema gelap":"Switch to dark theme","Ganti tema":"Change theme",
-"Selamat datang di PacePath":"Welcome to PacePath","Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.":"Log workouts, track progress and stay consistent. Easy for beginners.","Data tersimpan di perangkat ini saja.":"Data is stored on this device only.","Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.":"Fill in only what you have. The app never makes anything up.","Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.":"Your Half Marathon schedule is already set up. You can edit or remove it at any time.","Selamat datang":"Welcome",
+"Selamat datang di PacePath":"Welcome to PacePath","Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.":"Log workouts, track progress and stay consistent. Easy for beginners.","Data tersimpan di perangkat ini. Sinkronisasi antarperangkat bersifat opsional.":"Data is stored on this device. Syncing across devices is optional.","Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.":"Fill in only what you have. The app never makes anything up.","Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.":"Your Half Marathon schedule is already set up. You can edit or remove it at any time.","Selamat datang":"Welcome",
 "Hapus program Half Marathon?":"Remove the Half Marathon program?","Pilih apa yang dihapus. Catatan latihan yang kamu isi sendiri tidak ikut terhapus.":"Choose what to remove. Workouts you logged yourself are kept.","Hapus jadwalnya saja":"Remove the schedule only","Hapus jadwal dan catatan hasil impor":"Remove schedule and imported records","Hapus program":"Remove program","Program dihapus.":"Program removed.",
 "Hapus data contoh?":"Delete sample data?","Latihan, program, dan target berlabel “Contoh” akan dihapus. Data sungguhanmu tidak ikut terhapus.":"Workouts, programs and goals labelled “Sample” will be deleted. Your real data is kept.","Data contoh dihapus.":"Sample data deleted.",
 "Selesaikan atau batalkan sesi yang berjalan dulu.":"Finish or cancel the running session first.","Buang ringkasan ini?":"Discard this summary?","Latihan yang barusan dicatat tidak akan disimpan.":"The workout you just recorded will not be saved.","Ringkasan dibuang.":"Summary discarded.","Hapus target ini?":"Delete this goal?","Target dihapus.":"Goal deleted.","Hapus pengingat ini?":"Delete this reminder?","Pengingat tidak akan berbunyi lagi.":"This reminder will no longer ring.","Pengingat dihapus.":"Reminder deleted.","Pengingat aktif.":"Reminder on.","Pengingat dimatikan.":"Reminder off.","Program Half Marathon dari Excelmu sudah dipasang.":"Your Half Marathon program from Excel has been installed.",
@@ -592,11 +595,18 @@ const EN_D={
 "Level naik dari total jarak lari, jalan, dan sepeda yang kamu catat.":"Levels rise with the total distance you log for running, walking and cycling.",
 "Teruskan! Kamu mencapai level tertinggi.":"Keep going! You reached the top level.",
 "Hari ini!":"Today!","Rasanya bagaimana? Cuaca? Sepatu baru?":"How did it feel? Weather? New shoes?","Minggu sebelumnya":"Previous week","Minggu berikutnya":"Next week","Filter jenis aktivitas":"Filter by activity type","Bulan sebelumnya":"Previous month","Bulan berikutnya":"Next month","Metrik grafik":"Chart metric","Rentang minggu":"Week range","Hapus pengingat":"Delete reminder","Tutup pengingat":"Dismiss reminder","Data ekspor":"Export data","7 hari terakhir":"Last 7 days","30 hari terakhir":"Last 30 days","4 minggu":"4 weeks","8 minggu":"8 weeks","12 minggu":"12 weeks","Grafik jarak":"Distance chart","Grafik durasi":"Duration chart","Grafik sesi":"Sessions chart","Grafik pace":"Pace chart","Catat untuk tanggal ini":"Log for this date","Minggu bersemangat":"Active week","3 sesi dalam satu minggu":"3 sessions in one week","10 kilometer":"10 kilometers","50 kilometer":"50 kilometers","Minimal 1 sesi per minggu, 4 minggu beruntun":"At least 1 session a week, 4 weeks in a row","Lari pagi":"Morning run","Bantuan":"Help",
+"Sinkronisasi antarperangkat":"Sync across devices","Ingin data yang sama di ponsel dan laptop? Hubungkan akun Supabase gratis milikmu sendiri. Datamu hanya ada di perangkatmu dan di akunmu.":"Want the same data on your phone and laptop? Connect your own free Supabase account. Your data only lives on your devices and in your account.","Siapkan sinkronisasi":"Set up sync","Masuk agar latihanmu muncul juga di perangkat lain.":"Sign in so your workouts also appear on your other devices.","Masuk atau daftar":"Sign in or sign up","Ubah server sinkronisasi":"Change sync server","Sinkronkan sekarang":"Sync now","Keluar dari akun sinkronisasi":"Sign out of the sync account","Belum pernah disinkronkan.":"Never synced yet.","Menyinkronkan...":"Syncing...",
+"Server sinkronisasi":"Sync server","Tempel alamat proyek dan kunci publik (anon) dari Supabase: Project Settings, lalu API. Kunci ini memang publik; datamu dilindungi login dan aturan keamanan di tabel.":"Paste the project URL and the public (anon) key from Supabase: Project Settings, then API. This key is public by design; your data is protected by login and the table's security rules.","Lanjut":"Continue","Alamat harus diawali https:// dan berasal dari Supabase.":"The URL must start with https:// and come from Supabase.","Kunci terlalu pendek. Salin seluruh anon public key.":"The key is too short. Copy the whole anon public key.",
+"Masuk untuk sinkronisasi":"Sign in to sync","Pakai email dan kata sandi yang kamu buat untuk PacePath. Belum punya akun? Pilih Daftar.":"Use the email and password you create for PacePath. No account yet? Choose Sign up.","Email":"Email","Kata sandi":"Password","Daftar":"Sign up","Masuk":"Sign in","Isi email yang valid.":"Enter a valid email.","Kata sandi minimal 6 karakter.":"Password must be at least 6 characters.","Memproses...":"Working...",
+"Berhasil masuk. Menyinkronkan...":"Signed in. Syncing...","Data dari perangkat lain sudah digabung.":"Data from your other device has been merged.","Sinkronisasi selesai.":"Sync complete.","Keluar dari akun sinkronisasi?":"Sign out of the sync account?","Data di perangkat ini tetap ada, tetapi tidak lagi disinkronkan dengan akunmu.":"Data on this device stays, but it will no longer sync with your account.","Keluar":"Sign out","Sudah keluar dari akun sinkronisasi.":"Signed out of the sync account.",
+"Tidak ada koneksi internet. Data tetap aman di perangkat dan akan disinkronkan nanti.":"No internet connection. Your data is safe on this device and will sync later.","Akun dibuat. Cek email untuk konfirmasi, lalu masuk.":"Account created. Check your email to confirm, then sign in.","Email atau kata sandi salah.":"Wrong email or password.","Email ini sudah terdaftar. Pilih Masuk.":"This email is already registered. Choose Sign in.","Tabel pacepath_data belum dibuat di Supabase. Jalankan SQL yang ada di panduan.":"The pacepath_data table has not been created in Supabase. Run the SQL from the guide.","Sesi berakhir atau ditolak. Coba keluar lalu masuk lagi.":"Session expired or denied. Try signing out and in again.","Jika sinkronisasi aktif, data di akunmu ikut terhapus.":"If syncing is on, the data in your account is deleted too.",
 "Sedikit":"Less","latihan":"workouts","Banyak":"More","Tema":"Theme","kkal":"kcal"
 };
 
 /* pola untuk teks dinamis */
 const EN_P=[
+  [/^Terakhir disinkronkan: (.+)$/,(m,a)=>'Last synced: '+a],
+  [/^Sinkronisasi gagal: (.+)$/,(m,a)=>'Sync failed: '+a],
   [/^Selamat (pagi|siang|sore|malam)([,!]?)$/,(m,a,b)=>'Good '+({pagi:'morning',siang:'afternoon',sore:'evening',malam:'night'}[a])+b],
   [/^(.+) dihitung otomatis jika durasi dan jarak diisi\.$/,(m,a)=>(trStr(a)||a)+' is computed automatically when duration and distance are filled in.'],
   [/^Rencana: (.+)$/,(m,a)=>'Plan: '+a],
@@ -807,6 +817,7 @@ const ICONS={
  undo:'<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"/>',
  moonrest:'<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ cloud:'<path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.4 8.6 4.5 4.5 0 0 1 17.5 18H7z"/>',
  up:'<path d="M5 15l7-7 7 7"/>',
  shield:'<path d="M12 3l8 3v6c0 4.500-3.500 8-8 9-4.500-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
 };
@@ -856,8 +867,10 @@ function loadState(){
   }catch(e){try{localStorage.setItem(KEY+'.rusak',raw);}catch(_){}return false;}
 }
 function save(){
+  S.ts=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S));}
   catch(e){if(!storageWarned){storageWarned=true;storageOK=false;toast('Penyimpanan di perangkat ini tidak tersedia. Data hanya bertahan selama halaman terbuka.',{long:true});}}
+  try{syncSoon();}catch(e){}
 }
 let TS={active:false,running:false,act:'lari',startedAt:0,acc:0,startDate:'',review:null};
 function loadTimer(){try{const o=JSON.parse(localStorage.getItem(TKEY)||'null');if(o&&typeof o==='object')TS={...TS,...o};}catch(e){}}
@@ -1656,7 +1669,8 @@ function renderProfil(){
    '<section class="card"><div class="card-h"><h2>Tampilan dan suara</h2></div><div class="seg three" role="radiogroup" aria-label="Tema">'+[['auto','Otomatis','sun'],['light','Terang','sun'],['dark','Gelap','moon']].map(t=>'<button type="button" role="radio" aria-checked="'+(th===t[0])+'" class="'+(th===t[0]?'on':'')+'" data-act="theme" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><label class="row-sw"><span>Suara dan getar saat mulai dan selesai<small>Hanya bunyi singkat, tanpa notifikasi.</small></span><span class="switch"><input type="checkbox" data-chg="sound"'+(S.profile.sound?' checked':'')+'><span></span></span></label></section>'+
    '<section class="card"><div class="card-h"><h2>Pengingat</h2><button class="btn soft sm" type="button" data-act="remAdd">'+ic('plus')+'Tambah</button></div>'+rem+
      '<p class="calc-note">Pengingat berbunyi saat PacePath terbuka. Notifikasi sistem hanya dikirim bila kamu mengizinkannya, dan aplikasi web tidak bisa mengingatkan saat tertutup. Untuk itu, pakai alarm bawaan ponsel. Status: <b>'+({unset:'belum diatur',granted:'notifikasi diizinkan',denied:'notifikasi ditolak, hanya di dalam aplikasi',inapp:'hanya di dalam aplikasi'}[S.notif]||'belum diatur')+'</b>.</p>'+(S.reminders.length?'<button class="btn ghost sm" type="button" data-act="remTest">Uji pengingat sekarang</button>':'')+'</section>'+
-   '<section class="card"><div class="card-h"><h2>Data dan privasi</h2></div><ul class="plist"><li>Semua data tersimpan di perangkat ini saja. PacePath tidak mengirim atau membagikan data pribadimu.</li><li>Izin lokasi tidak diminta. Izin notifikasi hanya diminta saat kamu menyalakan pengingat.</li></ul><div class="stack-s"><button class="btn outline left" type="button" data-act="exportData">'+ic('copy')+'<span>Ekspor data (salin JSON atau CSV)</span></button><button class="btn outline left" type="button" data-act="importData">'+ic('undo')+'<span>Pulihkan dari hasil ekspor</span></button>'+(hasDemo()?'<button class="btn outline left" type="button" data-act="removeDemo">'+ic('trash')+'<span>Hapus data contoh</span></button>':'')+'<button class="btn danger-o left" type="button" data-act="wipe">'+ic('trash')+'<span>Hapus semua data saya</span></button></div></section>'+
+   syncCardHTML()+
+   '<section class="card"><div class="card-h"><h2>Data dan privasi</h2></div><ul class="plist"><li>Data tersimpan di perangkat ini. PacePath tidak membagikan data pribadimu. Salinan hanya dikirim ke akun Supabase milikmu jika kamu menyalakan sinkronisasi.</li><li>Izin lokasi tidak diminta. Izin notifikasi hanya diminta saat kamu menyalakan pengingat.</li></ul><div class="stack-s"><button class="btn outline left" type="button" data-act="exportData">'+ic('copy')+'<span>Ekspor data (salin JSON atau CSV)</span></button><button class="btn outline left" type="button" data-act="importData">'+ic('undo')+'<span>Pulihkan dari hasil ekspor</span></button>'+(hasDemo()?'<button class="btn outline left" type="button" data-act="removeDemo">'+ic('trash')+'<span>Hapus data contoh</span></button>':'')+'<button class="btn danger-o left" type="button" data-act="wipe">'+ic('trash')+'<span>Hapus semua data saya</span></button></div></section>'+
    '<section class="card about">'+logoFull(104,'Logo PacePath')+'<div><h2>PacePath</h2><p>Pencatat dan pendamping latihan harianmu. Versi 1.0</p><p class="calc-note">PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan. Tips: buka tautan ini di Chrome Android, lalu pilih menu ⋮ → Tambahkan ke layar utama agar terbuka seperti aplikasi.</p></div></section>';
 }
 function openNameSheet(first){
@@ -1746,7 +1760,7 @@ function openImport(){
   });
 }
 function openWipe(){
-  const s=openSheet('<h3 class="sh-title">Hapus semua data?</h3><p class="sh-msg">Semua latihan, program, target, dan pengingat di perangkat ini akan dihapus permanen. Tindakan ini tidak bisa diurungkan. Ekspor dulu jika perlu.</p><label class="fld"><span class="lbl">Ketik HAPUS untuk melanjutkan</span><input name="c" autocomplete="off" autocapitalize="characters"></label><div class="row-btns"><button class="btn ghost" type="button" data-close>Batal</button><button class="btn danger" type="button" data-x="go">Hapus semuanya</button></div>',{center:true,label:'Hapus semua data'});
+  const s=openSheet('<h3 class="sh-title">Hapus semua data?</h3><p class="sh-msg">Semua latihan, program, target, dan pengingat di perangkat ini akan dihapus permanen. Tindakan ini tidak bisa diurungkan. Ekspor dulu jika perlu.</p>'+(syOn()?'<p class="sh-msg">Jika sinkronisasi aktif, data di akunmu ikut terhapus.</p>':'')+'<label class="fld"><span class="lbl">Ketik HAPUS untuk melanjutkan</span><input name="c" autocomplete="off" autocapitalize="characters"></label><div class="row-btns"><button class="btn ghost" type="button" data-close>Batal</button><button class="btn danger" type="button" data-x="go">Hapus semuanya</button></div>',{center:true,label:'Hapus semua data'});
   s.el.addEventListener('click',e=>{
     if(!e.target.closest('[data-x="go"]'))return;
     if($('input',s.el).value.trim().toUpperCase()!=='HAPUS'){toast('Ketik HAPUS dulu untuk memastikan.');return;}
@@ -1779,7 +1793,7 @@ function go(v){
   if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v);}catch(e){}}
 }
 function openOnboarding(){
-  const s=openSheet('<div class="lang-pick" role="group" aria-label="Bahasa"><button type="button" data-act="setLang" data-l="id" class="'+(LANG==='id'?'on':'')+'" data-u>Indonesia</button><button type="button" data-act="setLang" data-l="en" class="'+(LANG==='en'?'on':'')+'" data-u>English</button></div><div class="welcome">'+logoFull(170,'Logo PacePath')+'<h3 class="sh-title">Selamat datang di PacePath</h3><p class="sh-msg">Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.</p></div><ul class="plist"><li>Data tersimpan di perangkat ini saja.</li><li>Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.</li><li>Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.</li></ul><form class="wform" novalidate><label class="fld"><span class="lbl">Nama panggilan <small>opsional</small></span><input name="n" maxlength="30" autocomplete="off" placeholder="mis. Dina"></label><button class="btn primary big" type="submit">Mulai</button></form>',{label:'Selamat datang',center:true,persistent:true});
+  const s=openSheet('<div class="lang-pick" role="group" aria-label="Bahasa"><button type="button" data-act="setLang" data-l="id" class="'+(LANG==='id'?'on':'')+'" data-u>Indonesia</button><button type="button" data-act="setLang" data-l="en" class="'+(LANG==='en'?'on':'')+'" data-u>English</button></div><div class="welcome">'+logoFull(170,'Logo PacePath')+'<h3 class="sh-title">Selamat datang di PacePath</h3><p class="sh-msg">Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.</p></div><ul class="plist"><li>Data tersimpan di perangkat ini. Sinkronisasi antarperangkat bersifat opsional.</li><li>Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.</li><li>Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.</li></ul><form class="wform" novalidate><label class="fld"><span class="lbl">Nama panggilan <small>opsional</small></span><input name="n" maxlength="30" autocomplete="off" placeholder="mis. Dina"></label><button class="btn primary big" type="submit">Mulai</button></form>',{label:'Selamat datang',center:true,persistent:true});
   $('form',s.el).addEventListener('submit',e=>{e.preventDefault();S.profile.name=e.target.elements.n.value.trim();S.profile.onboarded=true;save();s.close();rerender();beep(660,.12);});
 }
 const ACTIONS={
@@ -1858,9 +1872,212 @@ function init(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();reminderTick();}});
   if(!S.profile.onboarded)openOnboarding();
   if(!storageOK)toast('Penyimpanan di perangkat ini tidak tersedia. Data hanya bertahan selama halaman terbuka.',{long:true});
-  window.__fittrack={S:()=>S,go};
+  window.__fittrack={S:()=>S,go,save:()=>save(),syncNow:()=>syncNow(true)};
 }
 
+
+/* ===== Sinkronisasi antarperangkat (opsional, lewat akun Supabase milikmu sendiri) =====
+   Data tetap disimpan di perangkat. Jika sinkronisasi dinyalakan, salinannya juga disimpan di
+   tabel pacepath_data pada proyek Supabase yang kamu buat, dilindungi aturan satu baris per akun. */
+const SYNC_DEFAULT={url:'__SYNC_URL__',key:'__SYNC_KEY__'};
+const SKEY='pacepath.sync',SBASE='pacepath.syncbase';
+function loadSY(){try{return JSON.parse(localStorage.getItem(SKEY))||{};}catch(e){return {};}}
+let SY=loadSY(),syBusy=false,syTimer=0,syMsg='',syErr=false;
+const saveSY=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SY));}catch(e){}};
+const syDef=v=>(v&&!/^__SYNC_/.test(v))?v:'';
+const syCfg=()=>({url:String(SY.url||syDef(SYNC_DEFAULT.url)||'').replace(/\/+$/,''),key:String(SY.key||syDef(SYNC_DEFAULT.key)||'')});
+const syReady=()=>{const c=syCfg();return !!(c.url&&c.key);};
+const syOn=()=>syReady()&&!!SY.refresh;
+
+async function syFetch(path,opts){
+  const c=syCfg();opts=opts||{};
+  const h=Object.assign({apikey:c.key,'Content-Type':'application/json'},opts.headers||{});
+  const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  const to=ctl?setTimeout(()=>ctl.abort(),20000):0;
+  let r;
+  try{r=await fetch(c.url+path,Object.assign({},opts,{headers:h,signal:ctl?ctl.signal:undefined}));}
+  catch(e){const er=new Error('NET');er.net=true;throw er;}
+  finally{clearTimeout(to);}
+  let j=null;try{j=await r.json();}catch(e){}
+  if(!r.ok){const er=new Error((j&&(j.msg||j.error_description||j.message||j.error))||('HTTP '+r.status));er.status=r.status;throw er;}
+  return j;
+}
+function setSession(j){
+  SY.access=j.access_token;SY.refresh=j.refresh_token;SY.exp=Date.now()+Math.max(60,(j.expires_in||3600)-60)*1000;
+  if(j.user){SY.uid=j.user.id;if(j.user.email)SY.email=j.user.email;}
+  saveSY();
+}
+async function authToken(){
+  if(SY.access&&Date.now()<SY.exp)return SY.access;
+  const j=await syFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:SY.refresh})});
+  setSession(j);return SY.access;
+}
+async function syAuth(mode,email,pw){
+  if(mode==='up'){
+    const j=await syFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pw})});
+    if(!j||!j.access_token)throw new Error('CONFIRM');
+    SY.email=email;setSession(j);
+  }else{
+    const j=await syFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})});
+    SY.email=email;setSession(j);
+  }
+}
+
+/* ---- gabung data ---- */
+function cj(v){
+  if(v===undefined)return 'u';
+  if(v===null||typeof v!=='object')return JSON.stringify(v);
+  if(Array.isArray(v))return '['+v.map(cj).join(',')+']';
+  return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+cj(v[k])).join(',')+'}';
+}
+const byId=a=>{const o={};(a||[]).forEach(x=>{if(x&&x.id!=null)o[x.id]=x;});return o;};
+function mergeMap(base,loc,rem,remWins){
+  const out={},keys=[];const seen={};
+  [loc,rem,base].forEach(m=>Object.keys(m||{}).forEach(k=>{if(!seen[k]){seen[k]=1;keys.push(k);}}));
+  keys.forEach(k=>{
+    const l=cj((loc||{})[k]),r=cj((rem||{})[k]),b=cj((base||{})[k]);let pick;
+    if(l===r)pick=(loc||{})[k];else if(l===b)pick=(rem||{})[k];else if(r===b)pick=(loc||{})[k];else pick=remWins?(rem||{})[k]:(loc||{})[k];
+    if(pick!==undefined)out[k]=pick;
+  });
+  return out;
+}
+const SY_LOCALONLY=['theme'];
+function snapshot(){
+  const pr={};Object.keys(S.profile).forEach(k=>{if(SY_LOCALONLY.indexOf(k)<0)pr[k]=S.profile[k];});
+  return{v:1,ts:S.ts||0,scalars:Object.assign({programId:S.programId==null?null:S.programId},Object.fromEntries(Object.keys(pr).map(k=>['p.'+k,pr[k]]))),
+    workouts:byId(S.workouts.filter(w=>!w.demo)),goals:byId(S.goals.filter(g=>!g.demo)),reminders:byId(S.reminders),
+    overrides:S.plan.overrides||{},template:S.plan.template||{}};
+}
+function mergeSnap(base,loc,rem){
+  const rw=(rem.ts||0)>(loc.ts||0);
+  return{v:1,ts:Math.max(loc.ts||0,rem.ts||0),
+    scalars:mergeMap(base.scalars,loc.scalars,rem.scalars,rw),
+    workouts:mergeMap(base.workouts,loc.workouts,rem.workouts,rw),
+    goals:mergeMap(base.goals,loc.goals,rem.goals,rw),
+    reminders:mergeMap(base.reminders,loc.reminders,rem.reminders,rw),
+    overrides:mergeMap(base.overrides,loc.overrides,rem.overrides,rw),
+    template:mergeMap(base.template,loc.template,rem.template,rw)};
+}
+const stripTs=s=>{const o=Object.assign({},s);delete o.ts;return cj(o);};
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function applySnap(m){
+  const demoW=S.workouts.filter(w=>w.demo),demoG=S.goals.filter(g=>g.demo);
+  S.workouts=demoW.concat(Object.values(m.workouts));
+  S.goals=demoG.concat(Object.values(m.goals));
+  S.reminders=Object.values(m.reminders);
+  S.plan.overrides=m.overrides;S.plan.template=m.template;
+  Object.keys(m.scalars).forEach(k=>{
+    if(k==='programId')S.programId=m.scalars[k];
+    else if(k.indexOf('p.')===0)S.profile[k.slice(2)]=m.scalars[k];
+  });
+  S.ts=m.ts;saveLocal();
+}
+const loadBase=()=>{try{return JSON.parse(localStorage.getItem(SBASE))||null;}catch(e){return null;}};
+const saveBase=m=>{try{localStorage.setItem(SBASE,JSON.stringify(m));}catch(e){}};
+
+function syStatus(msg,err){syMsg=msg||'';syErr=!!err;const el=$('#sy-msg');if(el){el.textContent=syMsg;el.classList.toggle('bad',syErr);}}
+function syErrText(e){
+  if(e&&e.net)return 'Tidak ada koneksi internet. Data tetap aman di perangkat dan akan disinkronkan nanti.';
+  if(e&&e.message==='CONFIRM')return 'Akun dibuat. Cek email untuk konfirmasi, lalu masuk.';
+  const m=String((e&&e.message)||'');
+  if(/Invalid login/i.test(m))return 'Email atau kata sandi salah.';
+  if(/already registered|already been registered/i.test(m))return 'Email ini sudah terdaftar. Pilih Masuk.';
+  if(/least 6|weak/i.test(m))return 'Kata sandi minimal 6 karakter.';
+  if(/relation .*does not exist|pacepath_data/i.test(m)||(e&&e.status===404))return 'Tabel pacepath_data belum dibuat di Supabase. Jalankan SQL yang ada di panduan.';
+  if(e&&(e.status===401||e.status===403))return 'Sesi berakhir atau ditolak. Coba keluar lalu masuk lagi.';
+  return 'Sinkronisasi gagal: '+m.slice(0,120);
+}
+async function syncNow(manual){
+  if(!syOn()||syBusy)return;
+  syBusy=true;syStatus('Menyinkronkan...');
+  try{
+    const tok=await authToken();
+    const rows=await syFetch('/rest/v1/pacepath_data?select=data&limit=1',{headers:{Authorization:'Bearer '+tok}});
+    const rem=rows&&rows[0]&&rows[0].data&&rows[0].data.v?rows[0].data:null;
+    const loc=snapshot();let merged,changedRemote;
+    const base=loadBase();
+    if(!rem){merged=loc;changedRemote=true;}
+    else if(!base&&!S.workouts.some(w=>!w.demo&&!w.imp)){merged=rem;changedRemote=false;} /* perangkat baru: pakai data akun */
+    else{
+      merged=mergeSnap(base||{scalars:{},workouts:{},goals:{},reminders:{},overrides:{},template:{}},loc,rem);
+      if(!base){/* penyatuan pertama: data akun menang bila bentrok */
+        merged=mergeSnap({scalars:{},workouts:{},goals:{},reminders:{},overrides:{},template:{}},loc,Object.assign({},rem,{ts:Math.max(rem.ts||0,(loc.ts||0)+1)}));
+      }
+      changedRemote=stripTs(merged)!==stripTs(rem);
+    }
+    const changedLocal=stripTs(merged)!==stripTs(loc);
+    if(changedLocal){applySnap(merged);}
+    if(changedRemote){
+      merged.ts=Math.max(merged.ts||0,Date.now());S.ts=merged.ts;saveLocal();
+      await syFetch('/rest/v1/pacepath_data?on_conflict=user_id',{method:'POST',headers:{Authorization:'Bearer '+tok,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:SY.uid,data:merged,updated_at:new Date().toISOString()})});
+    }
+    saveBase(merged);SY.last=Date.now();saveSY();
+    syStatus('');
+    if(changedLocal){rerender();if(manual)toast('Data dari perangkat lain sudah digabung.');}
+    else if(manual)toast('Sinkronisasi selesai.');
+    if(ui.view==='profil')rerender();
+  }catch(e){
+    if(e&&(e.status===400||e.status===401)&&/refresh|invalid.*token|Invalid Refresh/i.test(String(e.message))){SY.refresh='';SY.access='';saveSY();}
+    syStatus(syErrText(e),true);if(manual)toast(syErrText(e),{long:true});
+    if(ui.view==='profil')rerender();
+  }finally{syBusy=false;}
+}
+function syncSoon(){
+  if(!syOn())return;
+  clearTimeout(syTimer);syTimer=setTimeout(()=>syncNow(false),3000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syOn())setTimeout(()=>syncNow(false),400);});
+window.addEventListener('online',()=>{if(syOn())syncNow(false);});
+
+/* ---- tampilan ---- */
+function syncCardHTML(){
+  const c=ic('cloud');
+  let body;
+  if(syOn()){
+    body='<p class="sy-line"><b data-u>'+esc(SY.email||'')+'</b></p><p class="calc-note'+(syErr?' bad':'')+'" id="sy-msg">'+esc(syMsg)+'</p>'+
+      '<p class="calc-note">'+(SY.last?'Terakhir disinkronkan: '+fmtClock(new Date(SY.last)):'Belum pernah disinkronkan.')+'</p>'+
+      '<div class="stack-s"><button class="btn outline left" type="button" data-act="syncNow">'+c+'<span>Sinkronkan sekarang</span></button><button class="btn outline left" type="button" data-act="syncOut">'+ic('undo')+'<span>Keluar dari akun sinkronisasi</span></button></div>';
+  }else if(syReady()){
+    body='<p class="sh-msg">Masuk agar latihanmu muncul juga di perangkat lain.</p><p class="calc-note" id="sy-msg"></p><div class="stack-s"><button class="btn primary" type="button" data-act="syncLogin">'+c+'<span>Masuk atau daftar</span></button>'+(SY.url||SY.key?'<button class="btn ghost" type="button" data-act="syncSetup"><span>Ubah server sinkronisasi</span></button>':'')+'</div>';
+  }else{
+    body='<p class="sh-msg">Ingin data yang sama di ponsel dan laptop? Hubungkan akun Supabase gratis milikmu sendiri. Datamu hanya ada di perangkatmu dan di akunmu.</p><div class="stack-s"><button class="btn outline left" type="button" data-act="syncSetup">'+c+'<span>Siapkan sinkronisasi</span></button></div>';
+  }
+  return '<section class="card"><div class="card-h"><h2>Sinkronisasi antarperangkat</h2></div>'+body+'</section>';
+}
+const fmtClock=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function openSyncSetup(){
+  const c=syCfg();
+  const s=openSheet('<h3 class="sh-title">Server sinkronisasi</h3><p class="sh-msg">Tempel alamat proyek dan kunci publik (anon) dari Supabase: Project Settings, lalu API. Kunci ini memang publik; datamu dilindungi login dan aturan keamanan di tabel.</p><form class="wform" novalidate><label class="fld"><span class="lbl">Project URL</span><input name="u" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://xxxx.supabase.co" value="'+esc(c.url)+'" autofocus></label><label class="fld"><span class="lbl">Anon public key</span><input name="k" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="eyJ..." value="'+esc(c.key)+'"></label><p class="err" id="sy-e" role="alert"></p><div class="row-btns"><button class="btn ghost" type="button" data-close>Batal</button><button class="btn primary" type="submit">Lanjut</button></div></form>',{label:'Server',center:true});
+  $('form',s.el).addEventListener('submit',e=>{
+    e.preventDefault();const f=e.target.elements;let u=f.u.value.trim().replace(/\/+$/,''),k=f.k.value.trim();
+    if(!/^https:\/\/[^\s/]+\.[^\s/]+/.test(u)){$('#sy-e',s.el).textContent='Alamat harus diawali https:// dan berasal dari Supabase.';return;}
+    if(k.length<30){$('#sy-e',s.el).textContent='Kunci terlalu pendek. Salin seluruh anon public key.';return;}
+    SY.url=u;SY.key=k;saveSY();s.close();rerender();setTimeout(openSyncLogin,260);
+  });
+}
+function openSyncLogin(){
+  if(!syReady())return openSyncSetup();
+  const s=openSheet('<h3 class="sh-title">Masuk untuk sinkronisasi</h3><p class="sh-msg">Pakai email dan kata sandi yang kamu buat untuk PacePath. Belum punya akun? Pilih Daftar.</p><form class="wform" novalidate><label class="fld"><span class="lbl">Email</span><input name="e" type="email" autocomplete="email" autocapitalize="off" value="'+esc(SY.email||'')+'" autofocus></label><label class="fld"><span class="lbl">Kata sandi</span><input name="p" type="password" autocomplete="current-password" minlength="6"></label><p class="err" id="sy-e" role="alert"></p><div class="row-btns"><button class="btn ghost" type="button" data-m="up">Daftar</button><button class="btn primary" type="submit" data-m="in">Masuk</button></div></form>',{label:'Masuk',center:true});
+  const form=$('form',s.el);let mode='in';
+  const go2=async m=>{
+    const f=form.elements,email=f.e.value.trim(),pw=f.p.value,er=$('#sy-e',s.el);
+    if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Isi email yang valid.';return;}
+    if(pw.length<6){er.textContent='Kata sandi minimal 6 karakter.';return;}
+    er.textContent='Memproses...';$$('button',form).forEach(b=>b.disabled=true);
+    try{
+      await syAuth(m,email,pw);s.close();toast('Berhasil masuk. Menyinkronkan...');await syncNow(true);rerender();
+    }catch(x){er.textContent=syErrText(x);$$('button',form).forEach(b=>b.disabled=false);}
+  };
+  form.addEventListener('submit',e=>{e.preventDefault();go2('in');});
+  $('[data-m="up"]',form).addEventListener('click',()=>go2('up'));
+}
+Object.assign(ACTIONS,{
+  syncSetup:openSyncSetup,
+  syncLogin:openSyncLogin,
+  syncNow:()=>syncNow(true),
+  syncOut:()=>confirmBox({title:'Keluar dari akun sinkronisasi?',msg:'Data di perangkat ini tetap ada, tetapi tidak lagi disinkronkan dengan akunmu.',ok:'Keluar',danger:false}).then(y=>{if(!y)return;SY.access='';SY.refresh='';SY.uid='';SY.last=0;saveSY();try{localStorage.removeItem(SBASE);}catch(e){}rerender();toast('Sudah keluar dari akun sinkronisasi.');})
+});
+setTimeout(()=>{if(syOn())syncNow(false);},1500);
 
 /* ===== PacePath: level, jejak 12 minggu, efek scroll, riak sentuh, bahasa ===== */
 const LEVELS=[[0,'Pemula'],[25,'Pelari santai'],[75,'Pelari tangguh'],[150,'Pelari andal'],[300,'Pelari elit'],[600,'Legenda jalanan']];
