@@ -349,13 +349,89 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 .race-cd b{font:800 24px var(--f-display)}.race-cd span{font-size:13px;color:var(--muted)}
 .prog-card{border:2px solid var(--accent)}
 
+/* ===== efek & scroll dinamis ===== */
+#app{--sy:0}
+#sprog{position:absolute;top:0;left:0;right:0;height:3px;z-index:30;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--navy));border-radius:0 3px 3px 0;pointer-events:none;transition:transform .12s linear}
+#topbar{position:relative;z-index:20;transition:box-shadow .25s,background .25s,padding .25s}
+#topbar.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 18px -10px rgba(10,42,107,.35);padding-top:6px;padding-bottom:4px}
+#topbar .brand{transition:transform .25s;transform-origin:left center}
+#topbar.scrolled .brand{transform:scale(.88)}
+.tb-r{display:flex;gap:8px;align-items:center}
+.lang-btn{font:800 13px var(--f-display);letter-spacing:.04em;color:var(--accent)}
+#main{scroll-behavior:smooth;scroll-padding-top:12px}
+.view{animation:none}
+.view.from-r{animation:slideR .42s cubic-bezier(.2,.85,.25,1) both}
+.view.from-l{animation:slideL .42s cubic-bezier(.2,.85,.25,1) both}
+@keyframes slideR{from{transform:translateX(26px)}to{transform:none}}
+@keyframes slideL{from{transform:translateX(-26px)}to{transform:none}}
+.rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .55s ease var(--d,0ms),transform .6s cubic-bezier(.2,.9,.25,1) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.week-strip{position:sticky;top:-6px;z-index:6;padding:6px 0 8px;background:linear-gradient(var(--bg) 70%,transparent)}
+.rv.week-strip.in{transform:none}
+/* hero: parallax + aurora */
+.hero{position:relative;isolation:isolate;transform:translateY(calc(var(--sy)*.14px));opacity:max(.2,calc(1 - var(--sy)/340));will-change:transform}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(34px);pointer-events:none}
+.hero::before{width:190px;height:190px;right:-50px;top:-40px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%);animation:drift 9s ease-in-out infinite;translate:0 calc(var(--sy)*-.16px)}
+.hero::after{width:150px;height:150px;left:-40px;bottom:-30px;background:radial-gradient(circle,color-mix(in srgb,var(--navy) 22%,transparent),transparent 70%);animation:drift 11s ease-in-out infinite reverse;translate:0 calc(var(--sy)*-.08px)}
+@keyframes drift{50%{transform:translate(-18px,14px) scale(1.12)}}
+.quote{display:block;text-align:left;background:none;font:italic 500 16px/1.5 var(--f-body);color:var(--muted);margin-top:10px;padding:2px 0;cursor:pointer}
+.quote.swap{animation:qswap .45s ease}
+@keyframes qswap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chip.flame.on svg{animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(1.05) rotate(5deg)}}
+/* navigasi bawah */
+#nav{position:relative;max-height:96px;transition:max-height .38s cubic-bezier(.3,.8,.3,1),padding .38s,opacity .25s,border-width .3s}
+#nav.hide{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-top-width:0;overflow:hidden}
+#nav::before{content:"";position:absolute;top:-1px;left:calc(6px + (100% - 12px)*(var(--ni,0) + .5)/5 - 12px);width:24px;height:4px;border-radius:0 0 4px 4px;background:var(--accent);transition:left .42s cubic-bezier(.3,1.5,.5,1),opacity .2s;box-shadow:0 2px 10px color-mix(in srgb,var(--accent) 60%,transparent)}
+#nav[data-ni="2"]::before{opacity:0}
+.nav-b[aria-current="page"]::after{display:none}
+.nav-b[aria-current="page"]:not(.center) .ic{animation:navpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navpop{0%{transform:translateY(5px) scale(.8)}100%{transform:none}}
+#totop{position:absolute;right:14px;bottom:96px;z-index:25;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 20px rgba(31,95,214,.4);opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1),bottom .38s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#app.nav-hidden #totop{bottom:20px}
+/* riak sentuh */
+.btn,.icon-btn,.wcard,.dayb,.seg button,.chip-b,.lang-pick button{position:relative;overflow:hidden}
+.rpl{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:rpl .65s ease-out forwards;pointer-events:none}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+/* level */
+.lvl{background:linear-gradient(135deg,var(--surface),var(--surface2));border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.lvl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--accent) 14%,transparent) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.lvl-top{display:flex;align-items:center;gap:10px}
+.lvl-top b{font:800 18px var(--f-display);letter-spacing:-.01em}
+.lvl-badge{background:var(--accent);color:var(--accent-ink);font:800 12px var(--f-display);padding:5px 10px;border-radius:999px;letter-spacing:.02em}
+.lvl-s{font-weight:700;color:var(--ink)}
+.lvl-n{color:var(--muted);font-size:12.5px}
+/* peta jejak */
+.heat{display:grid;grid-auto-flow:column;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,auto);gap:4px}
+.hm{display:block;aspect-ratio:1;border-radius:5px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
+.heat .hm{animation:hmin .5s ease both;animation-delay:calc(var(--i,0)*6ms)}
+@keyframes hmin{from{opacity:0;transform:scale(.4)}}
+.hm.l1{background:color-mix(in srgb,var(--accent) 24%,var(--surface));box-shadow:none}
+.hm.l2{background:color-mix(in srgb,var(--accent) 48%,var(--surface));box-shadow:none}
+.hm.l3{background:color-mix(in srgb,var(--accent) 74%,var(--surface));box-shadow:none}
+.hm.l4{background:var(--accent);box-shadow:none}
+.hm.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--line);opacity:.35}
+.hm.td{outline:2px solid var(--navy);outline-offset:1px}
+.heat-leg{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:12px;color:var(--muted)}
+.heat-leg .hm{width:14px;aspect-ratio:1}
+/* bahasa di sambutan */
+.lang-pick{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 0}
+.lang-pick button{padding:8px 14px;border-radius:999px;background:var(--surface2);font-weight:800;font-size:13px;color:var(--muted)}
+.lang-pick button.on{background:var(--accent);color:var(--accent-ink)}
+.bar-fill{background-image:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff),var(--accent));background-size:200% 100%;animation:barflow 3.5s linear infinite}
+@keyframes barflow{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
 <div id="app">
+  <div id="sprog" aria-hidden="true"></div>
   <header id="topbar">
     <div class="brand"><img id="brand-mark" alt="" width="40" height="36"><span class="wm" aria-label="PacePath"><b class="w1">Pace</b><b class="w2">Path</b></span></div>
-    <button class="icon-btn" id="theme-btn" type="button" data-act="toggleTheme" aria-label="Ganti tema"></button>
+    <div class="tb-r"><button class="icon-btn lang-btn" id="lang-btn" type="button" data-act="toggleLang" aria-label="Ganti bahasa">ID</button><button class="icon-btn" id="theme-btn" type="button" data-act="toggleTheme" aria-label="Ganti tema"></button></div>
   </header>
   <main id="main">
     <section id="v-beranda" class="view" hidden aria-label="Beranda"></section>
@@ -372,6 +448,7 @@ input[aria-invalid="true"]{border-color:var(--danger)}
     <button class="nav-b" type="button" data-act="go" data-v="riwayat" aria-current="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button>
     <button class="nav-b" type="button" data-act="go" data-v="profil" aria-current="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
   </nav>
+  <button id="totop" type="button" data-act="toTop" aria-label="Kembali ke atas"></button>
 </div>
 <div id="banner" hidden></div>
 <div id="layers"></div>
@@ -384,6 +461,280 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 const PRESET=true,PID='half2026';
 const PROG_META={nama:'Half Marathon',mulai:'2026-11-04',race:'2027-05-30',target:'2:30:00–2:40:00',paceRace:'7:07–7:35',jarak:21.1,minggu:30};
 const PROGRAM=[["2026-11-04","lari","Easy run",5.0,"","6:50–7:30","Base Building",1,1,""],["2026-11-05","lari","Easy run",4.0,"","6:50–7:30","Base Building",1,1,""],["2026-11-06","lain","Badminton",null,"","","Base Building",1,1,""],["2026-11-07","lari","Recovery run",3.0,"","7:30–8:15","Base Building",1,1,""],["2026-11-08","lari","Long run",8.0,"","6:50–7:30","Base Building",1,1,"Finish pace 6:45"],["2026-11-09","kekuatan","Gym – Leg",null,"","","Base Building",1,1,""],["2026-11-10","kekuatan","Gym – Chest & Back / Badminton",null,"","","Base Building",1,1,""],["2026-11-11","lari","Tempo",5.0,"","6:30–6:45","Base Building",2,1,"Finish pace 6:22"],["2026-11-12","kekuatan","Gym – Shoulder & Arms",null,"","","Base Building",2,2,""],["2026-11-13","lari","Easy run",5.0,"","6:50–7:30","Base Building",2,1,""],["2026-11-14","lari","Recovery run",4.0,"","7:30–8:15","Base Building",2,2,"ACSEL 2026"],["2026-11-15","lari","Long run",8.0,"","6:50–7:30","Base Building",2,2,""],["2026-11-16","kekuatan","Gym – Leg",null,"","","Base Building",2,2,""],["2026-11-17","kekuatan","Gym – Chest & Back / Badminton",null,"","","Base Building",2,2,""],["2026-11-18","lari","Interval",null,"8 × 200 m","5:30–6:00","Base Building",3,2,""],["2026-11-19","kekuatan","Gym – Shoulder & Arms",null,"","","Base Building",3,2,""],["2026-11-20","lain","Badminton",null,"","","Base Building",3,2,""],["2026-11-21","lari","Recovery run",4.0,"","7:30–8:15","Base Building",3,2,""],["2026-11-22","lari","Long run",8.0,"","6:45–7:20","Base Building",3,2,""],["2026-11-23","kekuatan","Gym – Leg",null,"","","Base Building",3,2,"Istirahat"],["2026-11-24","kekuatan","Gym – Chest & Back / Badminton",null,"","","Base Building",3,1,""],["2026-11-25","lari","Tempo",5.0,"","6:25–6:40","Base Building",4,1,"Finish pace 6:12"],["2026-11-26","kekuatan","Gym – Shoulder & Arms",null,"","","Base Building",4,1,""],["2026-11-27","lain","Badminton",null,"","","Base Building",4,1,""],["2026-11-28","lari","Recovery run",4.0,"","7:30–8:15","Base Building",4,1,"Finish pace 7:15"],["2026-11-29","lari","Long run",10.0,"","6:45–7:20","Base Building",4,1,"Finish pace 6:53"],["2026-11-30","kekuatan","Gym – Leg",null,"","","Base Building",4,1,""],["2026-12-01","kekuatan","Gym – Chest & Back / Badminton",null,"","","Base Building",4,1,""],["2026-12-02","lari","Interval",null,"10 × 200 m","5:20–5:50","Base Building",5,1,""],["2026-12-03","kekuatan","Gym – Shoulder & Arms",null,"","","Base Building",5,1,""],["2026-12-04","lain","Badminton",null,"","","Base Building",5,1,""],["2026-12-05","lari","Recovery run",4.0,"","7:30–8:15","Base Building",5,1,"Finish pace 7:24"],["2026-12-06","lari","Long run",9.0,"","6:45–7:20","Base Building",5,1,"Finish pace 7:04"],["2026-12-07","kekuatan","Gym – Leg",null,"","","Base Building",5,2,""],["2026-12-08","kekuatan","Gym – Chest & Back / Badminton",null,"","","Base Building",5,1,""],["2026-12-09","lari","Tempo",6.0,"","6:25–6:40","Base Building",6,1,"Finish pace 6:55"],["2026-12-10","kekuatan","Gym – Shoulder & Arms",null,"","","Base Building",6,2,""],["2026-12-11","lain","Badminton",null,"","","Base Building",6,1,""],["2026-12-12","lari","Recovery run",4.0,"","7:30–8:15","Base Building",6,1,"Finish pace 7:54"],["2026-12-13","lari","Tempo",5.0,"","5:50–6:40","Base Building",6,1,"Finish pace 6:16"],["2026-12-14","kekuatan","Gym – Upper Body",null,"","","Base Building",6,2,""],["2026-12-15","lari","Interval",null,"6 × 400 m","4:30–4:45","Base Building",6,2,""],["2026-12-16","lain","Badminton",null,"","","Base Building",7,1,""],["2026-12-17","lari","Easy run",4.0,"","7:20–8:00","Base Building",7,1,""],["2026-12-18","kekuatan","Gym – Lower Body & Core",null,"","","Base Building",7,1,""],["2026-12-19","lain","Badminton",null,"","","Base Building",7,0,""],["2026-12-20","lari","Long run",11.0,"","7:25–8:10","Base Building",7,0,""],["2026-12-21","kekuatan","Gym – Upper Body",null,"","","Base Building",7,0,""],["2026-12-22","lari","Tempo",5.0,"","5:50–6:40","Base Building",7,0,""],["2026-12-23","lain","Badminton",null,"","","Base Building",8,0,""],["2026-12-24","lari","Easy run",4.0,"","7:20–8:00","Base Building",8,0,""],["2026-12-25","kekuatan","Gym – Lower Body & Core",null,"","","Base Building",8,0,""],["2026-12-26","lain","Badminton",null,"","","Base Building",8,0,""],["2026-12-27","lari","Long run",10.0,"","7:25–8:10","Base Building",8,0,""],["2026-12-28","kekuatan","Gym – Upper Body",null,"","","Base Building",8,0,""],["2026-12-29","lari","Interval",null,"6 × 200 m","4:30–4:45","Base Building",8,0,""],["2026-12-30","lain","Badminton",null,"","","Build & Improve",9,0,""],["2026-12-31","lari","Easy run",4.0,"","7:20–8:00","Build & Improve",9,0,""],["2027-01-01","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",9,0,""],["2027-01-02","lain","Badminton",null,"","","Build & Improve",9,0,""],["2027-01-03","lari","Long run",11.0,"","7:25–8:10","Build & Improve",9,0,""],["2027-01-04","kekuatan","Gym – Upper Body",null,"","","Build & Improve",9,0,""],["2027-01-05","lari","Tempo",6.0,"","5:50–6:40","Build & Improve",9,0,""],["2027-01-06","lain","Badminton",null,"","","Build & Improve",10,0,""],["2027-01-07","lari","Easy run",5.0,"","7:20–8:00","Build & Improve",10,0,""],["2027-01-08","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",10,0,""],["2027-01-09","lain","Badminton",null,"","","Build & Improve",10,0,""],["2027-01-10","lari","Long run",12.0,"","7:25–8:10","Build & Improve",10,0,""],["2027-01-11","kekuatan","Gym – Upper Body",null,"","","Build & Improve",10,0,""],["2027-01-12","lari","Interval",null,"5 × 600 m","4:35–4:50","Build & Improve",10,0,""],["2027-01-13","lain","Badminton",null,"","","Build & Improve",11,0,""],["2027-01-14","lari","Easy run",5.0,"","7:20–8:00","Build & Improve",11,0,""],["2027-01-15","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",11,0,""],["2027-01-16","lain","Badminton",null,"","","Build & Improve",11,0,""],["2027-01-17","lari","Long run",12.0,"","7:25–8:10","Build & Improve",11,0,""],["2027-01-18","kekuatan","Gym – Upper Body",null,"","","Build & Improve",11,0,""],["2027-01-19","lari","Tempo",7.0,"","5:50–6:40","Build & Improve",11,0,""],["2027-01-20","lain","Badminton",null,"","","Build & Improve",12,0,""],["2027-01-21","lari","Easy run",5.0,"","7:20–8:00","Build & Improve",12,0,""],["2027-01-22","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",12,0,""],["2027-01-23","lain","Badminton",null,"","","Build & Improve",12,0,""],["2027-01-24","lari","Long run",12.0,"","7:25–8:10","Build & Improve",12,0,""],["2027-01-25","kekuatan","Gym – Upper Body",null,"","","Build & Improve",12,0,""],["2027-01-26","lari","Interval",null,"6 × 600 m","4:35–4:50","Build & Improve",12,0,""],["2027-01-27","lain","Badminton",null,"","","Build & Improve",13,0,""],["2027-01-28","lari","Easy run",5.0,"","7:20–8:00","Build & Improve",13,0,""],["2027-01-29","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",13,0,""],["2027-01-30","lain","Badminton",null,"","","Build & Improve",13,0,""],["2027-01-31","lari","Long run",12.0,"","7:25–8:10","Build & Improve",13,0,""],["2027-02-01","kekuatan","Gym – Upper Body",null,"","","Build & Improve",13,0,""],["2027-02-02","lari","Tempo",8.0,"","5:50–6:40","Build & Improve",13,0,""],["2027-02-03","lain","Badminton",null,"","","Build & Improve",14,0,""],["2027-02-04","lari","Easy run",5.0,"","7:20–8:00","Build & Improve",14,0,""],["2027-02-05","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",14,0,""],["2027-02-06","lain","Badminton",null,"","","Build & Improve",14,0,""],["2027-02-07","lari","Long run",13.0,"","7:25–8:10","Build & Improve",14,0,""],["2027-02-08","kekuatan","Gym – Upper Body",null,"","","Build & Improve",14,0,""],["2027-02-09","lari","Interval",null,"5 × 800 m","4:40–5:00","Build & Improve",14,0,""],["2027-02-10","lain","Badminton",null,"","","Build & Improve",15,0,""],["2027-02-11","lari","Easy run",5.0,"","7:20–8:00","Build & Improve",15,0,""],["2027-02-12","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",15,0,""],["2027-02-13","lain","Badminton",null,"","","Build & Improve",15,0,""],["2027-02-14","lari","Long run",15.0,"","7:25–8:10","Build & Improve",15,0,""],["2027-02-15","kekuatan","Gym – Upper Body",null,"","","Build & Improve",15,0,""],["2027-02-16","lari","Tempo ringan",6.0,"","5:50–6:40","Build & Improve",15,0,""],["2027-02-17","lain","Badminton",null,"","","Build & Improve",16,0,""],["2027-02-18","lari","Easy run",4.0,"","7:20–8:00","Build & Improve",16,0,""],["2027-02-19","kekuatan","Gym – Lower Body & Core",null,"","","Build & Improve",16,0,""],["2027-02-20","lain","Badminton",null,"","","Build & Improve",16,0,""],["2027-02-21","lari","Long run",12.0,"","7:25–8:10","Build & Improve",16,0,""],["2027-02-22","kekuatan","Gym – Upper Body",null,"","","Build & Improve",16,0,""],["2027-02-23","lari","Tempo",8.0,"","5:50–6:40","Build & Improve",16,0,""],["2027-02-24","lain","Badminton",null,"","","Race Specific",17,0,""],["2027-02-25","lari","Easy run",5.0,"","7:20–8:00","Race Specific",17,0,""],["2027-02-26","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",17,0,""],["2027-02-27","lain","Badminton",null,"","","Race Specific",17,0,""],["2027-02-28","lari","Long run",14.0,"","7:25–8:10","Race Specific",17,0,""],["2027-03-01","kekuatan","Gym – Upper Body",null,"","","Race Specific",17,0,""],["2027-03-02","lari","Interval",null,"4 × 400 m","4:30–4:45","Race Specific",17,0,""],["2027-03-03","lain","Badminton",null,"","","Race Specific",18,0,""],["2027-03-04","lari","Easy run",5.0,"","7:20–8:00","Race Specific",18,0,""],["2027-03-05","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",18,0,""],["2027-03-06","lain","Badminton",null,"","","Race Specific",18,0,""],["2027-03-07","lari","Long run",15.0,"","7:25–8:10","Race Specific",18,0,""],["2027-03-08","kekuatan","Gym – Upper Body",null,"","","Race Specific",18,0,""],["2027-03-09","lari","Tempo",8.0,"","5:50–6:40","Race Specific",18,0,""],["2027-03-10","lain","Badminton",null,"","","Race Specific",19,0,""],["2027-03-11","lari","Easy run",5.0,"","7:20–8:00","Race Specific",19,0,""],["2027-03-12","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",19,0,""],["2027-03-13","lain","Badminton",null,"","","Race Specific",19,0,""],["2027-03-14","lari","Long run",15.0,"","7:25–8:10","Race Specific",19,0,""],["2027-03-15","kekuatan","Gym – Upper Body",null,"","","Race Specific",19,0,""],["2027-03-16","lari","Interval",null,"4 × 800 m","4:40–5:00","Race Specific",19,0,""],["2027-03-17","lain","Badminton",null,"","","Race Specific",20,0,""],["2027-03-18","lari","Easy run",5.0,"","7:20–8:00","Race Specific",20,0,""],["2027-03-19","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",20,0,""],["2027-03-20","lain","Badminton",null,"","","Race Specific",20,0,""],["2027-03-21","lari","Long run",16.0,"","7:25–8:10","Race Specific",20,0,""],["2027-03-22","kekuatan","Gym – Upper Body",null,"","","Race Specific",20,0,""],["2027-03-23","lari","Tempo",8.0,"","5:50–6:40","Race Specific",20,0,""],["2027-03-24","lain","Badminton",null,"","","Race Specific",21,0,""],["2027-03-25","lari","Easy run",4.0,"","7:20–8:00","Race Specific",21,0,""],["2027-03-26","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",21,0,""],["2027-03-27","lain","Badminton",null,"","","Race Specific",21,0,""],["2027-03-28","lari","Long run",16.0,"","7:25–8:10","Race Specific",21,0,""],["2027-03-29","kekuatan","Gym – Upper Body",null,"","","Race Specific",21,0,""],["2027-03-30","lari","Interval",null,"5 × 800 m","4:40–5:00","Race Specific",21,0,""],["2027-03-31","lain","Badminton",null,"","","Race Specific",22,0,""],["2027-04-01","lari","Easy run",5.0,"","7:20–8:00","Race Specific",22,0,""],["2027-04-02","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",22,0,""],["2027-04-03","lain","Badminton",null,"","","Race Specific",22,0,""],["2027-04-04","lari","Long run",16.0,"","7:25–8:10","Race Specific",22,0,""],["2027-04-05","kekuatan","Gym – Upper Body",null,"","","Race Specific",22,0,""],["2027-04-06","lari","Tempo (race pace)",9.0,"","5:50–6:40","Race Specific",22,0,""],["2027-04-07","lain","Badminton",null,"","","Race Specific",23,0,""],["2027-04-08","lari","Easy run",5.0,"","7:20–8:00","Race Specific",23,0,""],["2027-04-09","kekuatan","Gym – Lower Body & Core",null,"","","Race Specific",23,0,""],["2027-04-10","lain","Badminton",null,"","","Race Specific",23,0,""],["2027-04-11","lari","Long run",18.0,"","7:25–8:10","Race Specific",23,0,""],["2027-04-12","kekuatan","Gym – Upper Body",null,"","","Race Specific",23,0,""],["2027-04-13","lari","Tempo ringan",4.0,"","5:50–6:40","Race Specific",23,0,""],["2027-04-14","lain","Badminton",null,"","","Tapering",24,0,""],["2027-04-15","lari","Easy run",3.0,"","7:20–8:00","Tapering",24,0,""],["2027-04-16","kekuatan","Gym – Lower Body & Core",null,"","","Tapering",24,0,""],["2027-04-17","lain","Badminton",null,"","","Tapering",24,0,""],["2027-04-18","lari","Long run",16.0,"","7:25–8:10","Tapering",24,0,""],["2027-04-19","kekuatan","Gym – Upper Body",null,"","","Tapering",24,0,""],["2027-04-20","lari","Interval",null,"4 × 1.000 m","4:30–4:45","Tapering",24,0,""],["2027-04-21","lain","Badminton",null,"","","Tapering",25,0,""],["2027-04-22","lari","Easy run",4.0,"","7:20–8:00","Tapering",25,0,""],["2027-04-23","kekuatan","Gym – Lower Body & Core",null,"","","Tapering",25,0,""],["2027-04-24","lain","Badminton",null,"","","Tapering",25,0,""],["2027-04-25","lari","Long run",14.0,"","7:25–8:10","Tapering",25,0,""],["2027-04-26","kekuatan","Gym – Upper Body",null,"","","Tapering",25,0,""],["2027-04-27","lari","Interval ringan",null,"3 × 400 m","4:30–4:45","Tapering",25,0,""],["2027-04-28","lain","Badminton",null,"","","Tapering",26,0,""],["2027-04-29","lari","Easy run",4.0,"","7:20–8:00","Tapering",26,0,""],["2027-04-30","kekuatan","Gym – Lower Body & Core",null,"","","Tapering",26,0,""],["2027-05-01","lain","Badminton",null,"","","Tapering",26,0,""],["2027-05-02","lari","Long run",12.0,"","7:25–8:10","Tapering",26,0,""],["2027-05-03","kekuatan","Gym – Upper Body",null,"","","Tapering",26,0,""],["2027-05-04","lari","Tempo ringan",5.0,"","5:50–6:40","Tapering",26,0,""],["2027-05-05","lain","Badminton",null,"","","Tapering",27,0,""],["2027-05-06","lari","Easy run",4.0,"","7:20–8:00","Tapering",27,0,""],["2027-05-07","kekuatan","Gym – Lower Body & Core",null,"","","Tapering",27,0,""],["2027-05-08","lain","Badminton",null,"","","Tapering",27,0,""],["2027-05-09","lari","Long run",8.0,"","7:25–8:10","Tapering",27,0,""],["2027-05-10","kekuatan","Gym – Upper Body",null,"","","Tapering",27,0,""],["2027-05-11","lari","Easy + strides",4.0,"","5:50–6:40","Tapering",27,0,""],["2027-05-12","lain","Badminton",null,"","","Tapering",28,0,""],["2027-05-13","lari","Easy run",3.0,"","7:20–8:00","Tapering",28,0,""],["2027-05-14","kekuatan","Gym – Lower Body & Core",null,"","","Tapering",28,0,""],["2027-05-15","lain","Badminton",null,"","","Tapering",28,0,""],["2027-05-16","lari","Long run",6.0,"","7:25–8:10","Tapering",28,0,""],["2027-05-17","kekuatan","Gym – Upper Body",null,"","","Tapering",28,0,""],["2027-05-18","lari","Tempo ringan",4.0,"","5:50–6:40","Tapering",28,0,""],["2027-05-19","lain","Badminton",null,"","","Tapering",29,0,""],["2027-05-20","lari","Easy run",4.0,"","7:20–8:00","Tapering",29,0,""],["2027-05-21","kekuatan","Gym – Lower Body & Core",null,"","","Tapering",29,0,""],["2027-05-22","lain","Badminton",null,"","","Tapering",29,0,""],["2027-05-23","lari","Long run",4.0,"","7:25–8:10","Tapering",29,0,""],["2027-05-24","kekuatan","Gym – Upper Body",null,"","","Tapering",29,0,""],["2027-05-25","lari","Tempo",5.0,"","5:50–6:40","Tapering",29,0,""],["2027-05-30","lari","RACE DAY – Half Marathon",21.1,"","7:07–7:35","Race Day",30,0,""]];
+/* ===== PacePath: bahasa / language (ID, EN) =====
+   Teks aplikasi ditulis dalam Bahasa Indonesia. Saat bahasa Inggris dipilih, teks di layar
+   diterjemahkan lewat kamus di bawah. Teks yang diketik pengguna (catatan, nama, rute) tidak diubah. */
+const LKEY='pacepath.lang';
+let LANG='id';
+try{const l=localStorage.getItem(LKEY);if(l==='id'||l==='en')LANG=l;else LANG=String(navigator.language||'id').toLowerCase().startsWith('id')?'id':'en';}catch(e){}
+const LOC={
+  id:{d:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],dl:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],m:['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],ms:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],tag:'id-ID'},
+  en:{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dl:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],m:['January','February','March','April','May','June','July','August','September','October','November','December'],ms:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],tag:'en-US'}
+};
+const isEN=()=>LANG==='en';
+const NUMLOC=()=>LOC[LANG].tag;
+
+const EN_D={
+/* kutipan & umum */
+"Langkah kecil tetap dihitung.":"Small steps still count.",
+"Konsisten lebih penting daripada cepat.":"Consistency beats speed.",
+"Catat sekarang, bangga nanti.":"Log it now, be proud later.",
+"Istirahat juga bagian dari program.":"Rest is part of the program too.",
+"Mulai pelan, selesaikan dengan senyum.":"Start slow, finish with a smile.",
+"Sepatu sudah siap? Jejak berikutnya menunggumu.":"Shoes ready? Your next path is waiting.",
+"Hari ini cukup lebih baik sedikit dari kemarin.":"Today, just be a little better than yesterday.",
+"Lari":"Run","Jalan kaki":"Walk","Bersepeda":"Cycling","Latihan kekuatan":"Strength training","Peregangan":"Stretching","Berenang":"Swimming","Aktivitas lain":"Other activity",
+"Jenis latihan":"Workout type","Seluruh tubuh":"Full body","Tubuh atas":"Upper body","Tubuh bawah":"Lower body","Inti":"Core","Jenis peregangan":"Stretch type","Pemanasan":"Warm-up","Pendinginan":"Cool-down","Yoga":"Yoga","Mobilitas":"Mobility","Nama aktivitas":"Activity name",
+"Ringan":"Light","Sedang":"Moderate","Berat":"Hard",
+"Hari ini":"Today","Kemarin":"Yesterday",
+"Pace rata-rata":"Average pace","Kecepatan rata-rata":"Average speed","Pace per 100 m":"Pace per 100 m","Pace":"Pace","Kecepatan":"Speed",
+"Penyimpanan di perangkat ini tidak tersedia. Data hanya bertahan selama halaman terbuka.":"Storage is unavailable on this device. Data only lasts while the page is open.",
+"Contoh catatan: angin cukup kencang.":"Example note: quite windy.",
+"Keliling kompleks":"Around the neighborhood","Taman kota":"City park","Lari santai":"Easy run","Jalan santai":"Casual walk","Badminton":"Badminton",
+"sesi per minggu":"sessions per week","km per minggu":"km per week","menit per minggu":"minutes per week","per minggu":"per week",
+"Langkah pertama":"First step","Catat 1 latihan":"Log 1 workout","Tiga hari beruntun":"Three-day streak","Berlatih 3 hari berturut-turut":"Train 3 days in a row","Total jarak 10 km":"10 km total","Total jarak 50 km":"50 km total","Serba bisa":"All-rounder","Coba 3 jenis aktivitas":"Try 3 kinds of activity","Target tercapai":"Goal reached","Capai satu target mingguan":"Hit one weekly goal","Konsisten 4 minggu":"Consistent for 4 weeks",
+"Dialog":"Dialog","Batal":"Cancel","Dihitung":"Computed","Dicatat":"Logged","Contoh":"Sample","Tanpa durasi atau jarak":"No duration or distance",
+"Selamat pagi":"Good morning","Selamat siang":"Good afternoon","Selamat sore":"Good evening","Selamat malam":"Good night",
+", latihan selesai":", workout done",", hari istirahat":", rest day",", ada rencana latihan":", workout planned",
+"Hari istirahat. Pulihkan diri dengan caramu sendiri.":"Rest day. Recover in your own way.",
+"Tanpa target khusus":"No specific target","Mulai":"Start",
+"Belum ada rencana untuk hari ini. Mau mencatat sesuatu atau menyusun program?":"No plan for today. Want to log something or build a program?",
+"Selesai":"Done","Istirahat":"Rest","Belum":"Not yet","Bebas":"Free","dari":"of","sesi":"sessions","km":"km","menit":"minutes",
+"Lari minggu ini:":"Running this week:","Seluruh program":"Whole program","Race Day":"Race Day","· target":"· target",
+"Belum ada target mingguan. Tentukan sendiri jumlah sesi, jarak, atau durasi per minggu.":"No weekly goals yet. Set your own sessions, distance or duration per week.",
+"Atur target":"Set goals","Tercapai":"Reached","Target utama":"Main goal","Target minggu ini tercapai. Kerja bagus!":"This week's goal is reached. Great work!","Sisa":"Left",
+"hari beruntun":"day streak",
+"Ringkasan menunggu disimpan":"Summary waiting to be saved","Latihan sedang berjalan":"Workout in progress",
+"Kamu melihat data contoh.":"You are viewing sample data.","Semuanya berlabel “Contoh” dan tidak bercampur dengan latihan sungguhan.":"Everything is labelled “Sample” and never mixes with your real workouts.","Hapus data contoh":"Delete sample data",
+"Minggu ini":"This week","Program Half Marathon":"Half Marathon program","Target mingguan":"Weekly goals","Lihat":"View","Atur":"Set",
+"Total minggu ini dihitung otomatis dari catatanmu.":"This week's totals are computed automatically from your log.",
+"Mulai latihan":"Start workout","Catat latihan":"Log workout","Lihat riwayat":"View history","Terakhir dicatat":"Recently logged",
+"Belum ada latihan.":"No workouts yet.","Yuk catat latihan pertamamu. Sekali jalan kaki 10 menit pun layak dicatat.":"Log your first workout. Even a 10-minute walk is worth recording.","Catat latihan pertama":"Log your first workout",
+"Belum diisi":"Not filled in","Tanggal":"Date","Durasi":"Duration","Jarak":"Distance","Pace / kecepatan":"Pace / speed","Dihitung otomatis jika durasi dan jarak terisi":"Computed automatically when duration and distance are filled in",
+"Langkah":"Steps","Intensitas":"Intensity","Kalori":"Calories","Belum diisi. PacePath tidak memperkirakan kalori.":"Not filled in. PacePath does not estimate calories.",
+"Rute":"Route","Belum diisi. Versi web ini tidak merekam GPS.":"Not filled in. This web version does not record GPS.","Catatan":"Notes","Tidak ada catatan":"No notes","Sumber":"Source",
+"Diimpor dari checklist Excel. Jarak sesuai rencana, bukan hasil ukur.":"Imported from the Excel checklist. Distance follows the plan, it is not measured.",
+"Pencatat waktu":"Timer","Diisi manual":"Entered manually",
+"Ini data contoh untuk demo, bukan latihan sungguhan.":"This is sample data for demo, not a real workout.",
+"kamu yang mengisi ·":"entered by you ·","dihitung aplikasi":"computed by the app","Hapus":"Delete","Edit":"Edit","Detail latihan":"Workout details","Hapus latihan ini?":"Delete this workout?","akan dihapus dari riwayat.":"will be removed from history.",
+"Latihan dihapus.":"Workout deleted.","Urungkan":"Undo","Latihan dikembalikan.":"Workout restored.","Edit latihan":"Edit workout",". Ubah data yang perlu, lalu simpan.":". Change what you need, then save.","Simpan perubahan":"Save changes","Perubahan disimpan.":"Changes saved.",
+"isi yang kamu tahu":"fill in what you know","jam":"hours","detik":"seconds","jika ada":"if any","mis. 400":"e.g. 400","mis. 5,2":"e.g. 5.2","Jumlah langkah":"Step count","opsional":"optional","mis. 6500":"e.g. 6500","pilih atau ketik":"pick or type","mis. Badminton":"e.g. Badminton",
+"opsional, ketuk lagi untuk batal":"optional, tap again to clear",
+"Isi jika kamu tahu angkanya dari jam tangan atau aplikasi lain. PacePath tidak memperkirakan kalori.":"Fill in only if you know it from a watch or another app. PacePath does not estimate calories.",
+"Versi web ini tidak merekam GPS. Tulis nama rute atau area sendiri.":"This web version does not record GPS. Type a route or area name yourself.",
+"Simpan":"Save","Pilih tanggal latihan.":"Pick the workout date.","Tanggal tidak boleh di masa depan. Pilih hari ini atau sebelumnya.":"The date cannot be in the future. Pick today or earlier.",
+"Isi durasi dengan angka bulat, misalnya 32 menit.":"Enter duration as whole numbers, for example 32 minutes.","Durasi jam terlalu besar. Periksa kembali angkanya.":"Hours look too large. Please check the numbers.",
+"Jarak harus lebih dari 0.":"Distance must be more than 0.","Langkah harus berupa angka bulat antara 0 dan 200.000.":"Steps must be a whole number between 0 and 200,000.","Kalori harus berupa angka antara 0 dan 20.000.":"Calories must be a number between 0 and 20,000.",
+"Isi minimal durasi atau jarak supaya latihan bisa disimpan.":"Fill in at least duration or distance so the workout can be saved.",
+"Dihitung otomatis":"Computed automatically","dihitung otomatis jika durasi dan jarak diisi.":"computed automatically when duration and distance are filled in.",
+"Periksa lagi angkanya":"Check the numbers again","Tetap simpan":"Save anyway","Perbaiki":"Fix it",
+"Jeda":"Pause","Lanjutkan":"Resume","Siap mulai":"Ready to start","Sedang berjalan":"Running","Dijeda":"Paused","Batalkan sesi ini":"Cancel this session",
+"Pencatat tetap akurat walau layar dikunci sebentar. Kamu bisa menyunting hasilnya sebelum disimpan.":"The timer stays accurate even if the screen locks briefly. You can edit the result before saving.",
+"Latihan selesai. Periksa ringkasannya.":"Workout finished. Check the summary.","Latihan sedang dicatat.":"A workout is being recorded.","Pilih aktivitas, lalu mulai pencatat waktu atau isi sendiri.":"Pick an activity, then start the timer or fill it in yourself.","Isi manual":"Manual entry",
+"Ringkasan latihan":"Workout summary","Periksa dan sunting sebelum disimpan. Kolom kosong berarti datanya belum ada.":"Check and edit before saving. An empty field means no data yet.","Simpan latihan":"Save workout","Buang":"Discard",
+"Pencatat waktu dimulai. Semangat!":"Timer started. You've got this!","Batalkan sesi ini?":"Cancel this session?","Waktu yang sudah berjalan tidak akan disimpan.":"The time elapsed so far will not be saved.","Batalkan sesi":"Cancel session","Lanjut latihan":"Keep going","Sesi dibatalkan.":"Session cancelled.",
+"Jarak terpanjang untuk":"Longest distance for","Pace lari tercepat":"Fastest run pace","Jenis":"Type",
+"Latihan tersimpan!":"Workout saved!","Latihan pertamamu sudah tercatat. Ini awal yang bagus.":"Your first workout is logged. A great start.","Satu jejak lagi untuk perjalananmu.":"One more footprint on your journey.","Dihitung dari catatanmu sebelumnya.":"Computed from your earlier entries.","Target tercapai:":"Goal reached:","Catat lagi":"Log another","Latihan tersimpan":"Workout saved",
+"Jadwal":"Schedule","Target":"Goals","Dilewati":"Skipped","Belum dilakukan":"Not done yet","Direncanakan":"Planned","Hari istirahat":"Rest day","Pemulihan juga bagian dari program":"Recovery is part of the program","Belum ada rencana":"No plan yet","Ketuk untuk menambah":"Tap to add",
+"hari lagi":"days to go","Hapus program ini":"Remove this program","Kembali ke minggu ini":"Back to this week",
+"Ketuk sebuah hari untuk mengubah rencana, menjadwalkan ulang, atau menandainya sebagai istirahat. PacePath tidak memberi target latihan medis secara otomatis.":"Tap a day to edit the plan, reschedule it, or mark it as rest. PacePath does not set medical training targets for you.",
+"Ubah":"Edit","Belum ada target.":"No goals yet.","Target itu fleksibel: pilih jumlah sesi, jarak, durasi, atau jenis aktivitas tertentu.":"Goals are flexible: pick sessions, distance, duration or a specific activity type.","Tambah target":"Add goal",
+"Target ini kamu yang menentukan. PacePath tidak memberi saran target medis. Untuk kebutuhan kesehatan, tanyakan tenaga kesehatan.":"You set these goals yourself. PacePath gives no medical goal advice. For health needs, ask a health professional.",
+"Program":"Program","Susun jadwal mingguan dan target yang sesuai dengan dirimu.":"Build a weekly schedule and goals that fit you.",
+"Edit rencana":"Edit plan","Jadwalkan ulang":"Reschedule","Batalkan status dilewati":"Undo skipped","Tandai dilewati":"Mark as skipped","Tandai sebagai istirahat":"Mark as rest day","Hapus rencana":"Delete plan","Ganti dengan rencana latihan":"Replace with a workout plan","Batalkan hari istirahat":"Undo rest day","Tambah rencana latihan":"Add workout plan","Catat latihan untuk tanggal ini":"Log a workout for this date","Rencana:":"Plan:","Atur hari":"Manage day",
+"Ditandai dilewati.":"Marked as skipped.","Status dilewati dibatalkan.":"Skipped status removed.","Ditandai sebagai hari istirahat.":"Marked as a rest day.","Hari istirahat dibatalkan.":"Rest day removed.","Rencana dihapus.":"Plan deleted.","Hapus rencana ini?":"Delete this plan?",
+"Hanya tanggal ini":"This date only","Semua":"All","Tambah rencana":"Add plan","Jenis aktivitas":"Activity type","Nama rencana":"Plan name","Target durasi":"Duration goal","Target jarak":"Distance goal","Ulangi setiap":"Repeat every","Simpan rencana":"Save plan","Rencana latihan":"Workout plan",
+"Target durasi harus berupa angka bulat 1 sampai 600 menit.":"Duration goal must be a whole number from 1 to 600 minutes.","Target jarak harus berupa angka lebih dari 0 dan maksimal 500 km.":"Distance goal must be more than 0 and at most 500 km.","Rencana disimpan.":"Plan saved.",
+"ke tanggal lain. Hanya tanggal ini yang berubah.":"to another date. Only this date changes.","Pindah ke tanggal":"Move to date","Pindahkan":"Move","Pilih tanggal tujuan.":"Pick a target date.","Pilih tanggal yang berbeda dari tanggal awal.":"Pick a date different from the original.","Timpa rencana di tanggal itu?":"Overwrite the plan on that date?","Tanggal tujuan sudah punya rencana. Rencana lama akan diganti.":"The target date already has a plan. The old plan will be replaced.","Timpa":"Overwrite",
+"Ubah target":"Edit goal","Target dihitung per minggu, Senin sampai Minggu.":"Goals are counted per week, Monday to Sunday.","Jenis target":"Goal type","Jumlah sesi":"Number of sessions","Jarak (km)":"Distance (km)","Durasi (menit)":"Duration (minutes)","Sesi jenis aktivitas tertentu":"Sessions of a specific activity","Angka target":"Target value","Simpan target":"Save goal","Isi angka target lebih dari 0.":"Enter a target value above 0.","Jumlah sesi harus berupa angka bulat.":"Number of sessions must be a whole number.","Target disimpan.":"Goal saved.",
+"Daftar":"List","Kalender":"Calendar","Kemajuan":"Progress","Semua tanggal":"All dates","Bulan ini":"This month","Pilih tanggal":"Custom dates","Dari":"From","Sampai":"To",
+"Riwayat masih kosong.":"History is still empty.","Catat latihan pertama dan jejakmu akan muncul di sini.":"Log your first workout and your path will appear here.","Catat latihan pertamamu dan jejakmu akan muncul di sini.":"Log your first workout and your path will appear here.","Tidak ada latihan yang cocok.":"No matching workouts.","Coba ubah filter jenis aktivitas atau rentang tanggal.":"Try changing the activity or date filter.","Hapus filter":"Clear filters","Riwayat":"History","Lihat semua latihan dan kemajuanmu.":"See all your workouts and progress.",
+"Belum ada latihan tercatat di tanggal ini.":"No workouts logged on this date.","Titik berwarna = latihan tercatat · cincin = rencana":"Colored dot = logged workout · ring = plan",
+"sama dengan minggu lalu":"same as last week","dari minggu lalu":"vs last week","Sesi":"Sessions","Pace lari":"Run pace","minggu":"weeks","Grafik":"Chart","data yang kamu isi ·":"data you entered ·","hasil hitungan aplikasi":"computed by the app",
+"Catat minimal 2 lari yang diisi durasi dan jaraknya untuk melihat grafik pace.":"Log at least 2 runs with duration and distance to see the pace chart.","(minggu ini)":"(this week)","Belum ada data pada rentang ini. Catat latihan agar grafik terisi.":"No data in this range yet. Log workouts to fill the chart.","Label bawah = tanggal awal minggu. Ketuk batang untuk melihat angkanya.":"Bottom label = week start date. Tap a bar to see its value.",
+"Setiap hari":"Every day","Waktunya latihan":"Time to train","Belum ada pengingat. Notifikasi baru dikirim setelah kamu setuju.":"No reminders yet. Notifications are only sent after you agree.",
+"Profilmu":"Your profile","Ubah nama":"Change name","Tambah nama":"Add name","Ringkasan":"Summary","km total":"total km","hari aktif":"active days","Hanya dari latihan sungguhanmu, tanpa data contoh.":"From your real workouts only, no sample data.","Lencana":"Badges","Diraih":"Earned","Lencana dihitung otomatis dari latihan sungguhan. Tujuannya menyemangati, bukan menilai.":"Badges are computed automatically from real workouts. They are meant to motivate, not judge.",
+"Tampilan dan suara":"Look and sound","Otomatis":"Auto","Terang":"Light","Gelap":"Dark","Suara dan getar saat mulai dan selesai":"Sound and vibration on start and finish","Hanya bunyi singkat, tanpa notifikasi.":"Just a short beep, no notification.","Pengingat":"Reminders","Tambah":"Add",
+"Pengingat berbunyi saat PacePath terbuka. Notifikasi sistem hanya dikirim bila kamu mengizinkannya, dan aplikasi web tidak bisa mengingatkan saat tertutup. Untuk itu, pakai alarm bawaan ponsel. Status:":"Reminders ring while PacePath is open. System notifications are only sent if you allow them, and a web app cannot remind you when closed. For that, use your phone's built-in alarm. Status:",
+"belum diatur":"not set","notifikasi diizinkan":"notifications allowed","notifikasi ditolak, hanya di dalam aplikasi":"notifications denied, in-app only","hanya di dalam aplikasi":"in-app only","Uji pengingat sekarang":"Test reminder now",
+"Data dan privasi":"Data and privacy","Semua data tersimpan di perangkat ini saja. PacePath tidak mengirim atau membagikan data pribadimu.":"All data stays on this device. PacePath does not send or share your personal data.","Izin lokasi tidak diminta. Izin notifikasi hanya diminta saat kamu menyalakan pengingat.":"Location permission is never requested. Notification permission is only asked when you turn on a reminder.",
+"Ekspor data (salin JSON atau CSV)":"Export data (copy JSON or CSV)","Pulihkan dari hasil ekspor":"Restore from an export","Hapus semua data saya":"Delete all my data","Pencatat dan pendamping latihan harianmu. Versi 1.0":"Your daily workout logger and companion. Version 1.0",
+"PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan. Tips: buka tautan ini di Chrome Android, lalu pilih menu ⋮ → Tambahkan ke layar utama agar terbuka seperti aplikasi.":"PacePath is not a medical tool and does not replace advice from a health professional. Tip: open this link in Chrome on Android, then choose menu ⋮ → Add to Home screen to open it like an app.",
+"Siapa namamu?":"What's your name?","Dipakai untuk sapaan di Beranda. Boleh dikosongkan.":"Used for the greeting on Home. You can leave it empty.","Nama panggilan":"Nickname","Nama":"Name","Nama disimpan.":"Name saved.",
+"Izinkan pengingat?":"Allow reminders?","PacePath hanya mengingatkan jika kamu setuju.":"PacePath only reminds you if you agree.","Pengingat akan muncul di dalam aplikasi saat terbuka. Jika kamu mengizinkan notifikasi, browser juga bisa menampilkannya sebagai notifikasi. Kamu bisa mematikan pengingat kapan saja.":"Reminders appear inside the app while it is open. If you allow notifications, the browser can also show them as notifications. You can turn reminders off at any time.","Izinkan notifikasi":"Allow notifications","Hanya di dalam aplikasi":"In-app only","Nanti saja":"Maybe later","Izin notifikasi":"Notification permission",
+"Notifikasi tidak diizinkan. Pengingat tetap tampil di dalam aplikasi.":"Notifications not allowed. Reminders still show inside the app.","Ubah pengingat":"Edit reminder","Pengingat baru":"New reminder","Latihan":"Workout","Pesan":"Message","Jam":"Time","Hari":"Days","Simpan pengingat":"Save reminder","Pilih jam pengingat.":"Pick a reminder time.","Pilih minimal satu hari.":"Pick at least one day.","Pengingat disimpan.":"Reminder saved.",
+"Beri tubuhmu waktu untuk pulih.":"Give your body time to recover.","Sepatu sudah siap?":"Shoes ready?",
+"Ekspor data":"Export data","Salin teks di bawah, lalu tempel ke catatan, email, atau berkas di perangkatmu. JSON bisa dipulihkan lagi di PacePath, CSV bisa dibuka di spreadsheet.":"Copy the text below, then paste it into a note, an email or a file on your device. JSON can be restored in PacePath, CSV opens in a spreadsheet.","Tutup":"Close","Salin":"Copy","Data disalin ke papan klip.":"Data copied to the clipboard.","Tidak bisa menyalin otomatis. Tekan lama teks, pilih semua, lalu salin.":"Could not copy automatically. Long-press the text, select all, then copy.",
+"Pulihkan data":"Restore data","Tempel teks JSON hasil ekspor PacePath. Semua data saat ini akan diganti.":"Paste the JSON text exported from PacePath. All current data will be replaced.","Periksa dan pulihkan":"Check and restore","Teks bukan JSON yang valid. Pastikan seluruh hasil ekspor tertempel, dari { sampai }.":"The text is not valid JSON. Make sure the whole export is pasted, from { to }.","Data tidak dikenali. Gunakan hasil ekspor JSON dari PacePath.":"Data not recognized. Use a JSON export from PacePath.","Ganti semua data?":"Replace all data?","Pulihkan":"Restore",
+"Hapus semua data?":"Delete all data?","Semua latihan, program, target, dan pengingat di perangkat ini akan dihapus permanen. Tindakan ini tidak bisa diurungkan. Ekspor dulu jika perlu.":"All workouts, programs, goals and reminders on this device will be permanently deleted. This cannot be undone. Export first if needed.","Ketik HAPUS untuk melanjutkan":"Type HAPUS to continue","Hapus semuanya":"Delete everything","Hapus semua data":"Delete all data","Ketik HAPUS dulu untuk memastikan.":"Type HAPUS first to confirm.","Semua data sudah dihapus.":"All data has been deleted.",
+"Beralih ke tema terang":"Switch to light theme","Beralih ke tema gelap":"Switch to dark theme","Ganti tema":"Change theme",
+"Selamat datang di PacePath":"Welcome to PacePath","Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.":"Log workouts, track progress and stay consistent. Easy for beginners.","Data tersimpan di perangkat ini saja.":"Data is stored on this device only.","Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.":"Fill in only what you have. The app never makes anything up.","Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.":"Your Half Marathon schedule is already set up. You can edit or remove it at any time.","Selamat datang":"Welcome",
+"Hapus program Half Marathon?":"Remove the Half Marathon program?","Pilih apa yang dihapus. Catatan latihan yang kamu isi sendiri tidak ikut terhapus.":"Choose what to remove. Workouts you logged yourself are kept.","Hapus jadwalnya saja":"Remove the schedule only","Hapus jadwal dan catatan hasil impor":"Remove schedule and imported records","Hapus program":"Remove program","Program dihapus.":"Program removed.",
+"Hapus data contoh?":"Delete sample data?","Latihan, program, dan target berlabel “Contoh” akan dihapus. Data sungguhanmu tidak ikut terhapus.":"Workouts, programs and goals labelled “Sample” will be deleted. Your real data is kept.","Data contoh dihapus.":"Sample data deleted.",
+"Selesaikan atau batalkan sesi yang berjalan dulu.":"Finish or cancel the running session first.","Buang ringkasan ini?":"Discard this summary?","Latihan yang barusan dicatat tidak akan disimpan.":"The workout you just recorded will not be saved.","Ringkasan dibuang.":"Summary discarded.","Hapus target ini?":"Delete this goal?","Target dihapus.":"Goal deleted.","Hapus pengingat ini?":"Delete this reminder?","Pengingat tidak akan berbunyi lagi.":"This reminder will no longer ring.","Pengingat dihapus.":"Reminder deleted.","Pengingat aktif.":"Reminder on.","Pengingat dimatikan.":"Reminder off.","Program Half Marathon dari Excelmu sudah dipasang.":"Your Half Marathon program from Excel has been installed.",
+"Menu utama":"Main menu","Beranda":"Home","Catat":"Log","Profil":"Profile","Minggu ini baru berjalan":"This week is only in progress","dari 7 hari, jadi angkanya masih bertambah.":"of 7 days, so the numbers are still growing.",
+"PacePath membutuhkan JavaScript. Aktifkan JavaScript di browsermu.":"PacePath needs JavaScript. Please enable JavaScript in your browser.",
+"Grafik batang":"Bar chart","Grafik garis":"Line chart",
+/* fitur baru */
+"Bahasa":"Language","Pilih bahasa tampilan aplikasi.":"Choose the app display language.","Ganti bahasa":"Change language",
+"Level pelari":"Runner level","Jejak 12 minggu":"12-week trail","Makin gelap makin banyak menit latihan. Dihitung dari catatanmu.":"Darker means more training minutes. Computed from your log.","Kembali ke atas":"Back to top",
+"Pemula":"Rookie","Pejalan semangat":"Eager walker","Pelari santai":"Easy runner","Pelari tangguh":"Strong runner","Pelari andal":"Reliable runner","Pelari elit":"Elite runner","Legenda jalanan":"Road legend","level":"level",
+"Level naik dari total jarak lari, jalan, dan sepeda yang kamu catat.":"Levels rise with the total distance you log for running, walking and cycling.",
+"Teruskan! Kamu mencapai level tertinggi.":"Keep going! You reached the top level.",
+"Hari ini!":"Today!","Rasanya bagaimana? Cuaca? Sepatu baru?":"How did it feel? Weather? New shoes?","Minggu sebelumnya":"Previous week","Minggu berikutnya":"Next week","Filter jenis aktivitas":"Filter by activity type","Bulan sebelumnya":"Previous month","Bulan berikutnya":"Next month","Metrik grafik":"Chart metric","Rentang minggu":"Week range","Hapus pengingat":"Delete reminder","Tutup pengingat":"Dismiss reminder","Data ekspor":"Export data","7 hari terakhir":"Last 7 days","30 hari terakhir":"Last 30 days","4 minggu":"4 weeks","8 minggu":"8 weeks","12 minggu":"12 weeks","Grafik jarak":"Distance chart","Grafik durasi":"Duration chart","Grafik sesi":"Sessions chart","Grafik pace":"Pace chart","Catat untuk tanggal ini":"Log for this date","Minggu bersemangat":"Active week","3 sesi dalam satu minggu":"3 sessions in one week","10 kilometer":"10 kilometers","50 kilometer":"50 kilometers","Minimal 1 sesi per minggu, 4 minggu beruntun":"At least 1 session a week, 4 weeks in a row","Lari pagi":"Morning run","Bantuan":"Help",
+"Sedikit":"Less","latihan":"workouts","Banyak":"More","Tema":"Theme","kkal":"kcal"
+};
+
+/* pola untuk teks dinamis */
+const EN_P=[
+  [/^Selamat (pagi|siang|sore|malam)([,!]?)$/,(m,a,b)=>'Good '+({pagi:'morning',siang:'afternoon',sore:'evening',malam:'night'}[a])+b],
+  [/^(.+) dihitung otomatis jika durasi dan jarak diisi\.$/,(m,a)=>(trStr(a)||a)+' is computed automatically when duration and distance are filled in.'],
+  [/^Rencana: (.+)$/,(m,a)=>'Plan: '+a],
+  [/^Ulangi setiap (.+)$/,(m,a)=>'Repeat every '+a],
+  [/^Lari minggu ini: (.+) dari (.+) km$/,(m,a,b)=>'Running this week: '+a+' of '+b+' km'],
+  [/^Minggu ini: (.+) dari (.+)$/,(m,a,b)=>'This week: '+a+' of '+b.replace(' menit',' min').replace(' sesi',' sessions')],
+  [/^(.+) dari (.+) sesi selesai · (.+) dilewati$/,(m,a,b,c)=>a+' of '+b+' sessions done · '+c+' skipped'],
+  [/^Minggu (\d+) dari (\d+) · (.+)\. Target (.+) \(pace (.+)\)\.$/,(m,a,b,c,d,e)=>'Week '+a+' of '+b+' · '+c+'. Target '+d+' (pace '+e+').'],
+  [/^(.+) pada (.+) akan dihapus dari riwayat\.$/,(m,a,b)=>(trStr(a)||a)+' on '+(trStr(b.charAt(0).toUpperCase()+b.slice(1))||b).toLowerCase()+' will be removed from history.'],
+  [/^Sisa (.+) (km|menit|sesi) lagi\.$/,(m,a,b)=>a+' '+({km:'km',menit:'min',sesi:'sessions'}[b])+' left.'],
+  [/^dari (.+) sesi$/,(m,a)=>'of '+a+' sessions'],
+  [/^dari (.+) km$/,(m,a)=>'of '+a+' km'],
+  [/^dari (.+) menit$/,(m,a)=>'of '+a+' min'],
+  [/^Minggu (\d+)$/,(m,a)=>'Week '+a],
+  [/^Minggu (\d+) dari (\d+)$/,(m,a,b)=>'Week '+a+' of '+b],
+  [/^Minggu (\d+) · (.+)$/,(m,a,b)=>'Week '+a+' · '+b],
+  [/^(\d+) hari lagi$/,(m,a)=>a+' days to go'],
+  [/^(\d+) hari beruntun$/,(m,a)=>a+'-day streak'],
+  [/^Dipindahkan ke (.+)\.$/,(m,a)=>'Moved to '+a+'.'],
+  [/^Data dipulihkan: (\d+) latihan\.$/,(m,a)=>'Data restored: '+a+' workouts.'],
+  [/^(\d+) latihan akan dipulihkan dan data saat ini diganti\.$/,(m,a)=>a+' workouts will be restored and current data replaced.'],
+  [/^(.+) akan dihapus dari riwayat\.$/,(m,a)=>a+' will be removed from history.'],
+  [/^(.+)\. Ubah data yang perlu, lalu simpan\.$/,(m,a)=>a+'. Change what you need, then save.'],
+  [/^Rencana ini berulang setiap (.+)\. Mau menghapus yang mana\?$/,(m,a)=>'This plan repeats every '+a+'. Which one do you want to delete?'],
+  [/^Pindahkan “(.+)” dari (.+) ke tanggal lain\. Hanya tanggal ini yang berubah\.$/,(m,a,b)=>'Move “'+a+'” from '+b+' to another date. Only this date changes.'],
+  [/^Ada (\d+) isian yang perlu diperbaiki\. Lihat pesan berwarna merah di bawah\.$/,(m,a)=>a+' field(s) need fixing. See the red messages below.'],
+  [/^Jarak harus berupa angka, misalnya (.+)\.$/,(m,a)=>'Distance must be a number, for example '+a+'.'],
+  [/^Jarak terlalu besar\. Periksa satuan \((.+)\)\.$/,(m,a)=>'Distance is too large. Check the unit ('+a+').'],
+  [/^Pace terlihat tidak biasa \((.+)\)\. Periksa kembali durasi dan jarak yang kamu isi\.$/,(m,a)=>'The pace looks unusual ('+a+'). Please re-check the duration and distance.'],
+  [/^Angka terlalu besar untuk satu minggu\. Maksimal (.+)\.$/,(m,a)=>'Number is too large for one week. Maximum '+a+'.'],
+  [/^(\d+) latihan · (.+)$/,(m,a,b)=>a+' workouts · '+b],
+  [/^Lalu: (.+)$/,(m,a)=>'Last: '+a],
+  [/^Istirahat · (.+)$/,(m,a)=>'Rest · '+a],
+  [/^Latihan · (.+)$/,(m,a)=>'Workout · '+a],
+  [/^Aktifkan pengingat (.+)$/,(m,a)=>'Turn on reminder '+a],
+  [/^(\d+) sesi selesai · (\d+) dilewati$/,(m,a,b)=>a+' sessions done · '+b+' skipped'],
+  [/^(\d+) sesi$/,(m,a)=>a+(a==='1'?' session':' sessions')],
+  [/^(\d+) mnt$/,(m,a)=>a+' min'],
+  [/^([\d.,]+) mnt$/,(m,a)=>a+' min'],
+  [/^([\d.,]+) sesi$/,(m,a)=>a+' sessions'],
+  [/^([\d.,]+) latihan$/,(m,a)=>a+(a==='1'?' workout':' workouts')],
+  [/^dari (.+) sesi$/,(m,a)=>'of '+a+' sessions'],
+  [/^dari (.+) km$/,(m,a)=>'of '+a+' km'],
+  [/^dari (.+) menit$/,(m,a)=>'of '+a+' min'],
+  [/^dari (.+)$/,(m,a)=>'of '+a],
+  [/^(.+) dari minggu lalu$/,(m,a)=>a+' vs last week'],
+  [/^Minggu ini baru berjalan (\d+) dari 7 hari, jadi angkanya masih bertambah\.$/,(m,a)=>'This week is '+a+' of 7 days in, so the numbers are still growing.'],
+  [/^Lari minggu ini: (.+) km$/,(m,a)=>'Running this week: '+a+' km'],
+  [/^Target tercapai: (.+)$/,(m,a)=>'Goal reached: '+a],
+  [/^Jarak terpanjang untuk (.+)$/,(m,a)=>'Longest distance for '+(trStr(a.charAt(0).toUpperCase()+a.slice(1))||a).toLowerCase()],
+  [/^(.+), latihan selesai$/,(m,a)=>a+', workout done'],
+  [/^Level (\d+)$/,(m,a)=>'Level '+a],
+  [/^(\d+) hari aktif$/,(m,a)=>a+' active days'],
+  [/^Hari ini · (.+)$/,(m,a)=>'Today · '+a],
+  [/^(.+) menit$/,(m,a)=>a+' min'],
+  [/^(.+) jam$/,(m,a)=>a+' h'],
+  [/^Hapus (.+)\?$/,(m,a)=>'Delete '+a+'?'],
+  [/^Menuju level (.+)$/,(m,a)=>'Next level: '+a],
+  [/^(.+) km lagi$/,(m,a)=>a+' km to go'],
+  [/^(.+) km lagi menuju (.+)$/,(m,a,b)=>a+' km to '+trStr(b)],
+  [/^Naik level: (.+)$/,(m,a)=>'Level up: '+trStr(a)],
+  [/^(.+) \(dihitung\)$/,(m,a)=>a+' (computed)'],
+  [/^(.+) km\/jam$/,(m,a)=>a+' km/h'],
+  [/^(.+) kkal$/,(m,a)=>a+' kcal'],
+  [/^mis\. (.+)$/,(m,a)=>'e.g. '+(trStr(a)||a)],
+  [/^(\d+) j (\d+) mnt$/,(m,a,b)=>a+' h '+b+' min']
+];
+/* potongan teks di dalam kalimat (dipakai bila kalimat penuh tak ada di kamus) */
+const EN_F=[
+  [', ada rencana latihan',', workout planned'],[', latihan selesai',', workout done'],[', hari istirahat',', rest day'],['per minggu','per week'],['minggu ini','this week'],[' hari lagi',' days to go'],['hari ini','today'],[' menit',' min'],[' mnt',' min'],[' dtk',' s'],[' sesi',' sessions'],[' latihan',' workouts'],
+  ['Minggu ini','This week'],['minggu lalu','last week'],['Senin','Monday'],['Selasa','Tuesday'],['Rabu','Wednesday'],['Kamis','Thursday'],['Jumat','Friday'],['Sabtu','Saturday']
+];
+const SKIPTAG={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CANVAS:1,NOSCRIPT:0};
+const ATTRS=['placeholder','aria-label','title','alt'];
+const _tn=new WeakMap(),_ta=new WeakMap();
+function trStr(s){
+  if(Object.prototype.hasOwnProperty.call(EN_D,s))return EN_D[s];
+  for(let i=0;i<EN_P.length;i++){const m=s.match(EN_P[i][0]);if(m)return EN_P[i][1].apply(null,m);}
+  if(s.indexOf('·')>-1){
+    const ps=s.split(/\s*·\s*/);let any=false;
+    const out=ps.map(p=>{if(!p)return p;const t=trStr(p);if(t!=null){any=true;return t;}return p;});
+    if(any){const tail=ps[ps.length-1]===''&&ps.length>1;const j=(tail?out.slice(0,-1):out).join(' · ');return tail?j+' ·':j;}
+  }
+  /* kalimat gabungan: terjemahkan bagian yang dikenal */
+  let r=s,hit=false;
+  for(let i=0;i<EN_F.length;i++){if(r.indexOf(EN_F[i][0])>-1){r=r.split(EN_F[i][0]).join(EN_F[i][1]);hit=true;}}
+  return hit?r:null;
+}
+function userText(n){const p=n.nodeType===1?n:n.parentNode;return !!(p&&p.closest&&p.closest('[data-u]'));}
+function trTextNode(n){
+  if(LANG!=='en')return;
+  const p=n.parentNode;if(!p||SKIPTAG[p.nodeName]||userText(n))return;
+  const v=n.nodeValue,rec=_tn.get(n);
+  if(rec&&rec.out===v)return;
+  const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return;
+  const t=trStr(m[2]);
+  if(t==null){_tn.set(n,{src:v,out:v});return;}
+  const out=m[1]+t+m[3];_tn.set(n,{src:v,out});n.nodeValue=out;
+}
+function trAttrs(el){
+  if(LANG!=='en'||el.nodeType!==1||userText(el))return;
+  let rec=_ta.get(el);
+  for(let i=0;i<ATTRS.length;i++){
+    const a=ATTRS[i];if(!el.hasAttribute(a))continue;
+    const v=el.getAttribute(a);
+    if(rec&&rec[a]&&rec[a].out===v)continue;
+    const t=trStr(v.trim());
+    if(!rec){rec={};_ta.set(el,rec);}
+    if(t==null){rec[a]={src:v,out:v};continue;}
+    rec[a]={src:v,out:t};el.setAttribute(a,t);
+  }
+}
+function trTree(root){
+  if(LANG!=='en'||!root)return;
+  if(root.nodeType===3){trTextNode(root);return;}
+  if(root.nodeType!==1||userText(root))return;
+  trAttrs(root);
+  if(SKIPTAG[root.nodeName])return;
+  for(let c=root.firstChild;c;c=c.nextSibling)trTree(c);
+}
+function untranslateAll(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  let n;while((n=w.nextNode())){
+    if(n.nodeType===3){const r=_tn.get(n);if(r&&r.out===n.nodeValue&&r.src!==r.out){n.nodeValue=r.src;}_tn.delete(n);}
+    else{const r=_ta.get(n);if(r){for(const a in r){if(n.getAttribute(a)===r[a].out&&r[a].src!==r[a].out)n.setAttribute(a,r[a].src);}_ta.delete(n);}}
+  }
+}
+let _mo=null;
+function startI18n(){
+  if(_mo||typeof MutationObserver==='undefined')return;
+  _mo=new MutationObserver(list=>{
+    if(LANG!=='en')return;
+    for(const r of list){
+      if(r.type==='childList'){r.addedNodes.forEach(n=>trTree(n));}
+      else if(r.type==='characterData'){trTextNode(r.target);}
+      else if(r.type==='attributes'){trAttrs(r.target);}
+    }
+  });
+  _mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+}
+function applyLangToDocument(){
+  document.documentElement.lang=LANG;
+  document.title='PacePath';
+  const L=LOC[LANG];
+  const swap=(a,b)=>{a.splice(0,a.length,...b);};
+  swap(DAYS,L.d);swap(DAYS_LONG,L.dl);swap(MONTHS,L.m);swap(MONTHS_S,L.ms);
+  if(LANG==='en')trTree(document.body);
+}
 /* ===== PacePath: inti (utilitas, tanggal, data, timer) ===== */
 const KEY='fittrack.v1', TKEY='fittrack.timer.v1';
 const $=(s,r=document)=>r.querySelector(s);
@@ -391,13 +742,13 @@ const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const reduceMotion=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
-const nf0=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0});
-const nf1=new Intl.NumberFormat('id-ID',{maximumFractionDigits:1});
-const nf2=new Intl.NumberFormat('id-ID',{maximumFractionDigits:2});
-const DAYS=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
-const DAYS_LONG=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
-const MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const MONTHS_S=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const mkNF=d=>{let l,f;return{format:v=>{if(l!==LANG){l=LANG;f=new Intl.NumberFormat(NUMLOC(),{maximumFractionDigits:d});}return f.format(v);}};};
+const nf0=mkNF(0),nf1=mkNF(1),nf2=mkNF(2);
+const U=s=>'<span data-u>'+esc(s)+'</span>';
+const DAYS=LOC[LANG].d.slice();
+const DAYS_LONG=LOC[LANG].dl.slice();
+const MONTHS=LOC[LANG].m.slice();
+const MONTHS_S=LOC[LANG].ms.slice();
 const QUOTES=['Langkah kecil tetap dihitung.','Konsisten lebih penting daripada cepat.','Catat sekarang, bangga nanti.','Istirahat juga bagian dari program.','Mulai pelan, selesaikan dengan senyum.','Sepatu sudah siap? Jejak berikutnya menunggumu.','Hari ini cukup lebih baik sedikit dari kemarin.'];
 
 const TYPES={
@@ -446,6 +797,7 @@ const ICONS={
  undo:'<path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"/>',
  moonrest:'<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ up:'<path d="M5 15l7-7 7 7"/>',
  shield:'<path d="M12 3l8 3v6c0 4.500-3.500 8-8 9-4.500-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
 };
 const ic=(n,cls)=>'<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
@@ -464,7 +816,7 @@ const rangeLabel=(a,b)=>a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate(
 function dateLabel(ds){const d=pdate(ds),t=today();if(ds===t)return 'Hari ini';if(ds===dstr(addDays(new Date(),-1)))return 'Kemarin';return DAYS[wd(d)]+', '+d.getDate()+' '+MONTHS_S[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'');}
 
 /* ---- format ---- */
-function fmtDur(sec){if(sec==null)return null;sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;if(h>0)return h+' j '+pad(m)+' mnt';if(m>0)return m+' mnt'+(s?' '+pad(s)+' dtk':'');return s+' dtk';}
+function fmtDur(sec){if(sec==null)return null;sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;const E=LANG==='en';if(h>0)return h+(E?' h ':' j ')+pad(m)+(E?' min':' mnt');if(m>0)return m+(E?' min':' mnt')+(s?' '+pad(s)+(E?' s':' dtk'):'');return s+(E?' s':' dtk');}
 const clock=sec=>{sec=Math.max(0,Math.floor(sec));return pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60);};
 function fmtPace(p,unit){let m=Math.floor(p/60),s=Math.round(p%60);if(s===60){m++;s=0;}return m+':'+pad(s)+(unit===''?'':' '+(unit||'/km'));}
 function fmtDist(w){if(w.distanceKm==null)return null;return w.type==='renang'?nf0.format(Math.round(w.distanceKm*1000))+' m':nf2.format(w.distanceKm)+' km';}
@@ -693,10 +1045,10 @@ function beep(freq,dur){
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 function countUp(el){
   const to=parseFloat(el.dataset.to)||0,dec=+el.dataset.dec||0;
-  const fmt=v=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);
+  const fmt=v=>new Intl.NumberFormat(NUMLOC(),{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);
   if(reduceMotion||to===0){el.textContent=fmt(to);return;}
   const t0=performance.now(),D=800;
-  (function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(f);else el.textContent=fmt(to);})(t0);
+  (function f(t){const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(f);else el.textContent=fmt(to);})(t0);
 }
 function animateRings(root){
   $$('.ring-p',root).forEach(c=>{
@@ -723,7 +1075,7 @@ function barChart(items,fmtAxis,intMode){
   const step=items.length>8?2:1;
   items.forEach((it,i)=>{
     const h=it.value>0?Math.max(3,ih*it.value/max):0,x=L+i*bw+bw*.16,w=bw*.68,y=T+ih-h;
-    g+='<g class="bargrp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(it.tip)+'"><rect class="hit" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+ih+'"/><rect class="bar" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/></g>';
+    g+='<g class="bargrp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(String(it.tip).replace(/<[^>]+>/g,''))+'"><rect class="hit" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+ih+'"/><rect class="bar" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/></g>';
     if((items.length-1-i)%step===0)g+='<text class="ax" x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(it.label)+'</text>';
   });
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Grafik batang">'+g+'</svg>';
@@ -737,7 +1089,7 @@ function lineChart(pts,fmtAxis){
   for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,y=Y(v);g+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-6)+'" y="'+(y+3.5)+'" text-anchor="end">'+fmtAxis(v)+'</text>';}
   const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');
   g+='<path class="area" d="'+d+' L'+X(pts.length-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+'Z"/><path class="line" d="'+d+'"/>';
-  pts.forEach((p,i)=>{g+='<g class="ptgrp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(p.tip)+'"><circle class="hit" cx="'+X(i)+'" cy="'+Y(p.y)+'" r="14"/><circle class="pt" cx="'+X(i)+'" cy="'+Y(p.y)+'" r="4.5"/></g>';});
+  pts.forEach((p,i)=>{g+='<g class="ptgrp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(String(p.tip).replace(/<[^>]+>/g,''))+'"><circle class="hit" cx="'+X(i)+'" cy="'+Y(p.y)+'" r="14"/><circle class="pt" cx="'+X(i)+'" cy="'+Y(p.y)+'" r="4.5"/></g>';});
   const lab=(i,a)=>'<text class="ax" x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+a+'">'+esc(pts[i].label)+'</text>';
   g+=lab(0,pts.length>1?'start':'middle');if(pts.length>2)g+=lab(Math.floor((pts.length-1)/2),'middle');if(pts.length>1)g+=lab(pts.length-1,'end');
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Grafik garis">'+g+'</svg>';
@@ -763,7 +1115,7 @@ function wcard(w,showDate){
   if(w.durationSec)bits.push(fmtDur(w.durationSec));
   if(w.distanceKm)bits.push(fmtDist(w));
   const pi=paceInfo(w);
-  return '<button class="wcard" type="button" data-act="detail" data-id="'+esc(w.id)+'" style="--tc:var('+T.color+')"><span class="wic">'+ic(T.icon)+'</span><span class="wmain"><span class="wt">'+esc(T.label)+(w.kind?' · '+esc(w.kind):'')+(w.demo?' '+demoTag:'')+'</span><span class="wsub">'+(showDate===false?'':esc(dateLabel(w.date))+' · ')+(bits.join(' · ')||'Tanpa durasi atau jarak')+'</span></span>'+(pi?'<span class="wpace">'+esc(pi.value)+'</span>':'')+ic('right','chev')+'</button>';
+  return '<button class="wcard" type="button" data-act="detail" data-id="'+esc(w.id)+'" style="--tc:var('+T.color+')"><span class="wic">'+ic(T.icon)+'</span><span class="wmain"><span class="wt">'+esc(T.label)+(w.kind?' · '+U(w.kind):'')+(w.demo?' '+demoTag:'')+'</span><span class="wsub">'+(showDate===false?'':esc(dateLabel(w.date))+' · ')+(bits.join(' · ')||'Tanpa durasi atau jarak')+'</span></span>'+(pi?'<span class="wpace">'+esc(pi.value)+'</span>':'')+ic('right','chev')+'</button>';
 }
 
 /* ---------- BERANDA ---------- */
@@ -817,7 +1169,7 @@ function renderHome(){
   const wl=weekList(ws);
 
   el.innerHTML=
-   '<section class="hero"><p class="date">'+longDate(now)+'</p><h1 class="hello">'+greet+(name?',<br><span>'+esc(name)+'</span>':'!')+'</h1><div class="hero-row"><span class="chip flame'+(st>0?' on':'')+'">'+ic('flame')+(st>0?st+' hari beruntun':'Mulai rangkaianmu hari ini')+'</span></div><p class="quote">'+esc(quote)+'</p></section>'+
+   '<section class="hero"><p class="date">'+longDate(now)+'</p><h1 class="hello">'+greet+(name?',<br><span>'+U(name)+'</span>':'!')+'</h1><div class="hero-row"><span class="chip flame'+(st>0?' on':'')+'">'+ic('flame')+(st>0?st+' hari beruntun':'Mulai rangkaianmu hari ini')+'</span></div><button class="quote" type="button" data-act="nextQuote">'+esc(quote)+'</button></section>'+levelHTML()+
    (timerOn?'<button class="resume" type="button" data-act="openResume"><span class="pulse"></span><span class="rtxt"><b>'+(TS.review?'Ringkasan menunggu disimpan':'Latihan sedang berjalan')+'</b><small>'+esc(typeOf(TS.review?TS.review.type:TS.act).label)+'</small></span><span class="rclock" id="resume-clock">'+clock(TS.review?TS.review.durationSec:elapsedMs()/1000)+'</span></button>':'')+
    (hasDemo()?'<div class="note demo-note"><div>'+ic('info')+'<p><b>Kamu melihat data contoh.</b> Semuanya berlabel “Contoh” dan tidak bercampur dengan latihan sungguhan.</p></div><button class="btn soft sm" type="button" data-act="removeDemo">Hapus data contoh</button></div>':'')+
    '<section class="week-strip" aria-label="Minggu ini">'+strip+'</section>'+
@@ -825,6 +1177,7 @@ function renderHome(){
    '<section class="card"><div class="card-h"><h2>'+(!S.goals.length&&progStats()?'Program Half Marathon':'Target mingguan')+'</h2><button class="lnk" type="button" data-act="'+(!S.goals.length&&progStats()?'goProgram':'goTargets')+'">'+(!S.goals.length&&progStats()?'Lihat':'Atur')+'</button></div>'+goalHTML+
      '<div class="wk-stats"><div><b>'+wl.length+'</b><span>sesi</span></div><div><b>'+nf1.format(sumKm(wl))+'</b><span>km</span></div><div><b>'+nf0.format(sumSec(wl)/60)+'</b><span>menit</span></div></div><p class="calc-note">Total minggu ini dihitung otomatis dari catatanmu.</p></section>'+
    '<section class="cta"><button class="btn primary big" type="button" data-act="startTimerHome">'+ic('play')+'<span>Mulai latihan</span></button><div class="cta-2"><button class="btn outline big" type="button" data-act="manualHome">'+ic('edit')+'<span>Catat latihan</span></button><button class="btn outline big" type="button" data-act="toHistory">'+ic('hist')+'<span>Lihat riwayat</span></button></div></section>'+
+   heatHTML()+
    '<section class="card"><div class="card-h"><h2>Terakhir dicatat</h2></div>'+(recent.length?'<div class="stack-s">'+recent.map(w=>wcard(w)).join('')+'</div>':'<div class="empty"><div class="empty-ic">'+ic('run')+'</div><p><b>Belum ada latihan.</b><br>Yuk catat latihan pertamamu. Sekali jalan kaki 10 menit pun layak dicatat.</p><button class="btn primary" type="button" data-act="manualHome">Catat latihan pertama</button></div>')+'</section>';
   animateRings(el);
 }
@@ -838,11 +1191,11 @@ function openDetail(id){
   if(T.dist||w.distanceKm!=null)rows+=row('Jarak',w.distanceKm!=null?fmtDist(w):null,'dicatat');
   if(T.dist){rows+=pi?row(pi.label,esc(pi.value),'dihitung'):row('Pace / kecepatan',null,null,'Dihitung otomatis jika durasi dan jarak terisi');}
   if(T.steps)rows+=row('Langkah',w.steps!=null?nf0.format(w.steps):null,'dicatat');
-  if(T.kind)rows+=row(T.kind,w.kind?esc(w.kind):null,'dicatat');
+  if(T.kind)rows+=row(T.kind,w.kind?U(w.kind):null,'dicatat');
   rows+=row('Intensitas',w.intensity?INTENS[w.intensity]:null,'dicatat');
   rows+=row('Kalori',w.calories!=null?nf0.format(w.calories)+' kkal':null,'dicatat','Belum diisi. PacePath tidak memperkirakan kalori.');
-  if(T.route)rows+=row('Rute',w.route?esc(w.route):null,'dicatat','Belum diisi. Versi web ini tidak merekam GPS.');
-  rows+=row('Catatan',w.notes?esc(w.notes).replace(/\n/g,'<br>'):null,'dicatat','Tidak ada catatan');
+  if(T.route)rows+=row('Rute',w.route?U(w.route):null,'dicatat','Belum diisi. Versi web ini tidak merekam GPS.');
+  rows+=row('Catatan',w.notes?U(w.notes).replace(/\n/g,'<br>'):null,'dicatat','Tidak ada catatan');
   rows+=row('Sumber',w.imp?'Diimpor dari checklist Excel. Jarak sesuai rencana, bukan hasil ukur.':w.source==='timer'?'Pencatat waktu':'Diisi manual',null);
   const s=openSheet('<div class="d-head" style="--tc:var('+T.color+')"><span class="wic lg">'+ic(T.icon)+'</span><div><h3 class="sh-title">'+esc(T.label)+(w.demo?' '+demoTag:'')+'</h3><p class="sh-msg">'+esc(dateLabel(w.date))+'</p></div></div>'+
     (w.demo?'<p class="note-s">Ini data contoh untuk demo, bukan latihan sungguhan.</p>':'')+'<dl class="dlist">'+rows+'</dl><p class="legend"><span class="src dicatat">Dicatat</span> kamu yang mengisi · <span class="src dihitung">Dihitung</span> dihitung aplikasi</p><div class="row-btns"><button class="btn danger-o" type="button" data-x="del">'+ic('trash')+'Hapus</button><button class="btn outline" type="button" data-x="edit">'+ic('edit')+'Edit</button></div>',{label:'Detail latihan'});
@@ -1025,7 +1378,7 @@ async function tCancel(){
 
 function goalSnap(){const l=weekList(startOfWeek(new Date()));return S.goals.map(g=>goalVal(g,l)>=g.target);}
 function commitWorkout(v,w0,source){
-  const before=goalSnap();
+  const before=goalSnap(),lv0=levelInfo().i;
   const w={id:uid(),type:w0.type,...v,source,demo:false,createdAt:Date.now()};
   const prev=S.workouts.filter(x=>x.type===w.type),prs=[];
   const firstEver=!S.workouts.some(x=>!x.demo);
@@ -1033,17 +1386,19 @@ function commitWorkout(v,w0,source){
   const pi=paceInfo(w);
   if(w.type==='lari'&&pi&&w.distanceKm>=1){const best=Math.min(...prev.map(x=>{const p=paceInfo(x);return p&&x.distanceKm>=1?p.raw:Infinity;}));if(isFinite(best)&&pi.raw<best)prs.push('Pace lari tercepat');}
   S.workouts.push(w);save();
+  const lvNow=levelInfo(),lvUp=lvNow.i>lv0;
   TS.review=null;saveTimer();ui.catat.draft=null;
   const after=goalSnap(),newly=S.goals.filter((g,i)=>after[i]&&!before[i]&&w.date>=dstr(startOfWeek(new Date())));
-  beep(784,.18);buzz([40,30,80]);confetti(newly.length>0||firstEver||prs.length>0);
+  beep(784,.18);buzz([40,30,80]);confetti(newly.length>0||firstEver||prs.length>0||lvUp);
   const T=typeOf(w.type);
-  const lines=[['Jenis',esc(T.label)+(w.kind?' · '+esc(w.kind):'')],['Tanggal',esc(dateLabel(w.date))]];
+  const lines=[['Jenis',esc(T.label)+(w.kind?' · '+U(w.kind):'')],['Tanggal',esc(dateLabel(w.date))]];
   if(w.durationSec)lines.push(['Durasi',fmtDur(w.durationSec)]);
   if(w.distanceKm)lines.push(['Jarak',fmtDist(w)]);
   if(pi)lines.push([pi.label+' (dihitung)',esc(pi.value)]);
   const s=openSheet('<div class="success"><div class="burst">'+ic('check')+'</div><h3 class="sh-title">Latihan tersimpan!</h3><p class="sh-msg">'+(firstEver?'Latihan pertamamu sudah tercatat. Ini awal yang bagus.':'Satu jejak lagi untuk perjalananmu.')+'</p></div>'+
     '<dl class="dlist compact">'+lines.map(l=>'<div class="drow"><dt>'+l[0]+'</dt><dd>'+l[1]+'</dd></div>').join('')+'</dl>'+
     (prs.length?'<div class="pr">'+prs.map(p=>'<span class="chip gold">'+ic('trophy')+esc(p)+'</span>').join('')+'<p class="calc-note">Dihitung dari catatanmu sebelumnya.</p></div>':'')+
+    (lvUp?'<div class="pr"><span class="chip gold">'+ic('trophy')+'Naik level: '+lvNow.name+'</span></div>':'')+
     (newly.length?'<div class="pr"><span class="chip ok">'+ic('target')+'Target tercapai: '+esc(goalLabel(newly[0]))+'</span></div>':'')+
     '<div class="row-btns"><button class="btn outline" type="button" data-x="again">Catat lagi</button><button class="btn primary" type="button" data-x="hist">Lihat riwayat</button></div>',{label:'Latihan tersimpan'});
   s.el.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;s.close();if(b.dataset.x==='hist'){ui.hist.tab='daftar';go('riwayat');}else{go('catat');}});
@@ -1282,9 +1637,10 @@ function renderProfil(){
   const days=new Set(real.map(w=>w.date)).size,name=S.profile.name,th=S.profile.theme;
   const rem=S.reminders.length?S.reminders.map(r=>'<div class="rem'+(r.on?'':' off')+'"><div class="rem-m"><b>'+esc(r.time)+'</b><span>'+esc(r.label||(r.kind==='istirahat'?'Hari istirahat':'Waktunya latihan'))+'</span><small>'+(r.kind==='istirahat'?'Istirahat · ':'Latihan · ')+reminderDays(r)+'</small></div><label class="switch"><input type="checkbox" data-chg="remToggle" data-id="'+r.id+'"'+(r.on?' checked':'')+' aria-label="Aktifkan pengingat '+esc(r.time)+'"><span></span></label><div class="rem-a"><button class="icon-btn sm" type="button" data-act="remEdit" data-id="'+r.id+'" aria-label="Ubah pengingat">'+ic('edit')+'</button><button class="icon-btn sm" type="button" data-act="remDel" data-id="'+r.id+'" aria-label="Hapus pengingat">'+ic('trash')+'</button></div></div>').join(''):'<div class="empty-s"><p>Belum ada pengingat. Notifikasi baru dikirim setelah kamu setuju.</p></div>';
   el.innerHTML=
-   '<section class="prof-head"><div class="avatar" aria-hidden="true">'+esc((name||'F').trim().charAt(0).toUpperCase())+'</div><div><h1 class="h1">'+(name?esc(name):'Profilmu')+'</h1><button class="lnk" type="button" data-act="editName">'+(name?'Ubah nama':'Tambah nama')+'</button></div></section>'+
+   '<section class="prof-head"><div class="avatar" aria-hidden="true">'+esc((name||'F').trim().charAt(0).toUpperCase())+'</div><div><h1 class="h1">'+(name?U(name):'Profilmu')+'</h1><button class="lnk" type="button" data-act="editName">'+(name?'Ubah nama':'Tambah nama')+'</button></div></section>'+
    '<section class="card"><div class="card-h"><h2>Ringkasan</h2>'+srcTag('dihitung')+'</div><div class="wk-stats"><div><b>'+real.length+'</b><span>latihan</span></div><div><b>'+nf1.format(sumKm(real))+'</b><span>km total</span></div><div><b>'+days+'</b><span>hari aktif</span></div></div><p class="calc-note">Hanya dari latihan sungguhanmu, tanpa data contoh.</p></section>'+
    '<section class="card"><div class="card-h"><h2>Lencana</h2><span class="pill">'+bg.filter(b=>b.got).length+'/'+bg.length+'</span></div><div class="badges">'+bg.map(b=>'<div class="badge'+(b.got?' got':'')+'"><span class="bi">'+ic(b.got?'trophy':'target')+'</span><b>'+esc(b.t)+'</b><small>'+(b.got?'Diraih':esc(b.p))+'</small></div>').join('')+'</div><p class="calc-note">Lencana dihitung otomatis dari latihan sungguhan. Tujuannya menyemangati, bukan menilai.</p></section>'+
+   '<section class="card"><div class="card-h"><h2>Bahasa</h2></div><div class="seg" role="radiogroup" aria-label="Bahasa">'+[['id','Bahasa Indonesia'],['en','English']].map(t=>'<button type="button" role="radio" aria-checked="'+(LANG===t[0])+'" class="'+(LANG===t[0]?'on':'')+'" data-act="setLang" data-l="'+t[0]+'" lang="'+t[0]+'" data-u>'+t[1]+'</button>').join('')+'</div></section>'+
    '<section class="card"><div class="card-h"><h2>Tampilan dan suara</h2></div><div class="seg three" role="radiogroup" aria-label="Tema">'+[['auto','Otomatis','sun'],['light','Terang','sun'],['dark','Gelap','moon']].map(t=>'<button type="button" role="radio" aria-checked="'+(th===t[0])+'" class="'+(th===t[0]?'on':'')+'" data-act="theme" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><label class="row-sw"><span>Suara dan getar saat mulai dan selesai<small>Hanya bunyi singkat, tanpa notifikasi.</small></span><span class="switch"><input type="checkbox" data-chg="sound"'+(S.profile.sound?' checked':'')+'><span></span></span></label></section>'+
    '<section class="card"><div class="card-h"><h2>Pengingat</h2><button class="btn soft sm" type="button" data-act="remAdd">'+ic('plus')+'Tambah</button></div>'+rem+
      '<p class="calc-note">Pengingat berbunyi saat PacePath terbuka. Notifikasi sistem hanya dikirim bila kamu mengizinkannya, dan aplikasi web tidak bisa mengingatkan saat tertutup. Untuk itu, pakai alarm bawaan ponsel. Status: <b>'+({unset:'belum diatur',granted:'notifikasi diizinkan',denied:'notifikasi ditolak, hanya di dalam aplikasi',inapp:'hanya di dalam aplikasi'}[S.notif]||'belum diatur')+'</b>.</p>'+(S.reminders.length?'<button class="btn ghost sm" type="button" data-act="remTest">Uji pengingat sekarang</button>':'')+'</section>'+
@@ -1401,15 +1757,17 @@ function render(v){({beranda:renderHome,program:renderProgram,catat:renderCatat,
 function rerender(){render(ui.view);updateNavDot();}
 function go(v){
   if(!VIEWS.includes(v))v='beranda';
+  const pi=VIEWS.indexOf(ui.view),ni=VIEWS.indexOf(v);
   ui.view=v;
   VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;});
   $$('.nav-b').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
   render(v);updateNavDot();
-  try{$('#main').scrollTo(0,0);}catch(e){}
+  try{$('#main').scrollTo({top:0,left:0,behavior:'instant'});}catch(e){try{$('#main').scrollTo(0,0);}catch(e2){}}
+  fxOnGo(pi,ni);
   if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v);}catch(e){}}
 }
 function openOnboarding(){
-  const s=openSheet('<div class="welcome"><img src="'+LOGO_FULL+'" alt="Logo PacePath" width="170" height="170"><h3 class="sh-title">Selamat datang di PacePath</h3><p class="sh-msg">Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.</p></div><ul class="plist"><li>Data tersimpan di perangkat ini saja.</li><li>Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.</li><li>Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.</li></ul><form class="wform" novalidate><label class="fld"><span class="lbl">Nama panggilan <small>opsional</small></span><input name="n" maxlength="30" autocomplete="off" placeholder="mis. Dina"></label><button class="btn primary big" type="submit">Mulai</button></form>',{label:'Selamat datang',center:true,persistent:true});
+  const s=openSheet('<div class="lang-pick" role="group" aria-label="Bahasa"><button type="button" data-act="setLang" data-l="id" class="'+(LANG==='id'?'on':'')+'" data-u>Indonesia</button><button type="button" data-act="setLang" data-l="en" class="'+(LANG==='en'?'on':'')+'" data-u>English</button></div><div class="welcome"><img src="'+LOGO_FULL+'" alt="Logo PacePath" width="170" height="170"><h3 class="sh-title">Selamat datang di PacePath</h3><p class="sh-msg">Catat latihan, pantau kemajuan, dan tetap konsisten. Mudah untuk pemula.</p></div><ul class="plist"><li>Data tersimpan di perangkat ini saja.</li><li>Isi hanya data yang kamu punya. Tidak ada yang dikarang aplikasi.</li><li>Jadwal Half Marathon sudah terpasang. Kamu bisa mengubah atau menghapusnya kapan saja.</li></ul><form class="wform" novalidate><label class="fld"><span class="lbl">Nama panggilan <small>opsional</small></span><input name="n" maxlength="30" autocomplete="off" placeholder="mis. Dina"></label><button class="btn primary big" type="submit">Mulai</button></form>',{label:'Selamat datang',center:true,persistent:true});
   $('form',s.el).addEventListener('submit',e=>{e.preventDefault();S.profile.name=e.target.elements.n.value.trim();S.profile.onboarded=true;save();s.close();rerender();beep(660,.12);});
 }
 const ACTIONS={
@@ -1478,7 +1836,7 @@ function init(){
   const had=loadState();
   if(!had){S=blank();if(PRESET)importProgram();else seedDemo();save();}
   else if(PRESET&&S.programId==null){importProgram();setTimeout(()=>toast('Program Half Marathon dari Excelmu sudah dipasang.',{long:true}),600);}
-  applyTheme();
+  applyLangToDocument();startI18n();applyTheme();
   $('#brand-mark').src='data:image/webp;base64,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';
   const h=(location.hash||'').slice(1);
   go(VIEWS.includes(h)?h:'beranda');
@@ -1490,6 +1848,116 @@ function init(){
   if(!storageOK)toast('Penyimpanan di perangkat ini tidak tersedia. Data hanya bertahan selama halaman terbuka.',{long:true});
   window.__fittrack={S:()=>S,go};
 }
+
+
+/* ===== PacePath: level, jejak 12 minggu, efek scroll, riak sentuh, bahasa ===== */
+const LEVELS=[[0,'Pemula'],[25,'Pelari santai'],[75,'Pelari tangguh'],[150,'Pelari andal'],[300,'Pelari elit'],[600,'Legenda jalanan']];
+function levelInfo(){
+  const km=S.workouts.filter(w=>!w.demo&&(w.type==='lari'||w.type==='jalan'||w.type==='sepeda')).reduce((a,w)=>a+(w.distanceKm||0),0);
+  let i=0;LEVELS.forEach((l,k)=>{if(km>=l[0])i=k;});
+  const cur=LEVELS[i],nx=LEVELS[i+1];
+  return{i,n:i+1,name:cur[1],km,next:nx?nx[1]:null,left:nx?nx[0]-km:0,pct:nx?Math.max(0,Math.min(1,(km-cur[0])/(nx[0]-cur[0]))):1};
+}
+function levelHTML(){
+  const L=levelInfo();
+  return '<section class="lvl" aria-label="Level pelari"><div class="lvl-top"><span class="lvl-badge">Level '+L.n+'</span><b>'+L.name+'</b></div>'+
+    '<div class="bar"><i class="bar-fill" data-w="'+Math.round(L.pct*100)+'%"></i></div>'+
+    '<small class="lvl-s">'+(L.next?nf1.format(L.left)+' km lagi menuju '+L.next:'Teruskan! Kamu mencapai level tertinggi.')+'</small>'+
+    '<small class="lvl-n">Level naik dari total jarak lari, jalan, dan sepeda yang kamu catat.</small></section>';
+}
+function heatHTML(){
+  const real=S.workouts.filter(w=>!w.demo),by={};
+  real.forEach(w=>{const o=by[w.date]||(by[w.date]={m:0,n:0});o.n++;o.m+=(w.durationSec||0)/60;});
+  const t0=startOfWeek(new Date()),first=addDays(t0,-7*11),ts=today();
+  let cells='';
+  for(let c=0;c<12;c++)for(let r=0;r<7;r++){
+    const d=addDays(first,c*7+r),ds=dstr(d);
+    if(ds>ts){cells+='<i class="hm fut"></i>';continue;}
+    const o=by[ds];let lv=0;
+    if(o){lv=o.m<=0?1:o.m<20?1:o.m<45?2:o.m<75?3:4;}
+    const tt=shortDate(d)+(o?' · '+(o.m>0?nf0.format(o.m)+' menit':o.n+' latihan'):'');
+    cells+='<i class="hm l'+lv+(ds===ts?' td':'')+'" title="'+esc(tt)+'" style="--i:'+(c*7+r)+'"></i>';
+  }
+  return '<section class="card"><div class="card-h"><h2>Jejak 12 minggu</h2><span class="src dihitung">Dihitung</span></div><div class="heat" role="img" aria-label="Jejak 12 minggu">'+cells+'</div>'+
+    '<div class="heat-leg"><span>Sedikit</span><i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i><span>Banyak</span></div>'+
+    '<p class="calc-note">Makin gelap makin banyak menit latihan. Dihitung dari catatanmu.</p></section>';
+}
+
+/* ---- bahasa ---- */
+function setLang(l){
+  if(l!==('id')&&l!=='en')return;
+  if(l===LANG)return;
+  if(l==='id')untranslateAll();
+  LANG=l;try{localStorage.setItem(LKEY,l);}catch(e){}
+  applyLangToDocument();
+  const b=$('#lang-btn');if(b)b.textContent=LANG==='en'?'EN':'ID';
+  applyTheme();
+  rerender();
+  $$('[data-act="setLang"]').forEach(x=>{const on=x.dataset.l===LANG;x.classList.toggle('on',on);x.setAttribute('aria-checked',on);});
+  toast(LANG==='en'?'Language set to English.':'Bahasa diatur ke Indonesia.');
+}
+
+/* ---- scroll ---- */
+const mainEl=$('#main'),appEl=$('#app'),navEl=$('#nav'),topEl=$('#topbar'),sprog=$('#sprog'),totop=$('#totop');
+let revIO=null,lastY=0,accY=0,navLock=0,ticking=false,revTimer=0;
+function setNav(show){
+  if(navEl.classList.contains('hide')===!show)return;
+  navEl.classList.toggle('hide',!show);appEl.classList.toggle('nav-hidden',!show);navLock=Date.now()+450;
+}
+function onScroll(){
+  ticking=false;
+  const y=mainEl.scrollTop,max=mainEl.scrollHeight-mainEl.clientHeight;
+  appEl.style.setProperty('--sy',Math.max(0,y).toFixed(0));
+  sprog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0).toFixed(3)+')';
+  topEl.classList.toggle('scrolled',y>6);
+  totop.classList.toggle('show',y>520);
+  const dy=y-lastY;lastY=y;
+  if(Date.now()<navLock)return;
+  if((dy>0&&accY<0)||(dy<0&&accY>0))accY=0;
+  accY+=dy;
+  if(y<60){setNav(true);accY=0;}
+  else if(accY>28&&max-y>90){setNav(false);accY=0;}
+  else if(accY<-18){setNav(true);accY=0;}
+}
+mainEl.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+function revealAll(){$$('.rv:not(.in)',mainEl).forEach(x=>x.classList.add('in'));}
+function setupReveal(){
+  clearTimeout(revTimer);if(revIO){revIO.disconnect();revIO=null;}
+  if(reduceMotion||!('IntersectionObserver' in window))return;
+  const v=$('#v-'+ui.view);if(!v)return;
+  revIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target);}});},{root:mainEl,threshold:.06,rootMargin:'0px 0px -4% 0px'});
+  Array.from(v.children).forEach((it,i)=>{if(it.hidden)return;it.classList.add('rv');it.style.setProperty('--d',Math.min(i,7)*70+'ms');revIO.observe(it);});
+  revTimer=setTimeout(revealAll,1600);
+}
+function fxOnGo(pi,ni){
+  const v=$('#v-'+ui.view);
+  if(v&&!reduceMotion&&pi!==ni&&pi>=0){v.classList.remove('from-r','from-l');void v.offsetWidth;v.classList.add(ni>pi?'from-r':'from-l');}
+  navEl.style.setProperty('--ni',ni);navEl.dataset.ni=ni;
+  setNav(true);lastY=0;accY=0;appEl.style.setProperty('--sy',0);sprog.style.transform='scaleX(0)';topEl.classList.remove('scrolled');totop.classList.remove('show');
+  setupReveal();
+}
+totop.innerHTML=ic('up');
+
+/* ---- riak sentuh ---- */
+document.addEventListener('pointerdown',e=>{
+  if(reduceMotion||e.button>0)return;
+  const t=e.target.closest&&e.target.closest('.btn,.icon-btn,.wcard,.dayb,.seg button,.chip-b,.lang-pick button');
+  if(!t||t.disabled)return;
+  const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');
+  sp.className='rpl';sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+  t.appendChild(sp);sp.addEventListener('animationend',()=>sp.remove());setTimeout(()=>sp.remove(),900);
+},{passive:true});
+
+Object.assign(ACTIONS,{
+  toggleLang:()=>setLang(LANG==='en'?'id':'en'),
+  setLang:el=>setLang(el.dataset.l),
+  toTop:()=>{try{mainEl.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});}catch(e){mainEl.scrollTop=0;}},
+  nextQuote:el=>{
+    let q;do{q=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(q===el.dataset.q&&QUOTES.length>1);
+    el.dataset.q=q;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');el.textContent=q;beep(520,.05);
+  }
+});
+{const b=$('#lang-btn');if(b)b.textContent=LANG==='en'?'EN':'ID';}
 init();
 })();
 
