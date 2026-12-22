@@ -37,15 +37,20 @@ jobs:
 
       - name: Pasang ikon PacePath
         run: |
-          RES=/tmp/app/android/app/src/main/res
-          rm -rf "$RES"/mipmap-anydpi-v26
-          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            n=${d%%:*}; s=${d##*:}
-            for f in ic_launcher ic_launcher_round ic_launcher_foreground; do
-              convert icon-512.png -resize ${s}x${s} "$RES/mipmap-$n/$f.png"
-              rm -f "$RES/mipmap-$n/$f.webp"
-            done
-          done
+          pip install pillow
+          python3 - <<'PY'
+          import os,glob
+          from PIL import Image
+          res='/tmp/app/android/app/src/main/res'
+          os.system(f'rm -rf {res}/mipmap-anydpi-v26')
+          im=Image.open('icon-512.png').convert('RGBA')
+          for n,sz in dict(mdpi=48,hdpi=72,xhdpi=96,xxhdpi=144,xxxhdpi=192).items():
+              d=f'{res}/mipmap-{n}'
+              os.makedirs(d,exist_ok=True)
+              for f in glob.glob(d+'/ic_launcher*'): os.remove(f)
+              for f in ('ic_launcher','ic_launcher_round','ic_launcher_foreground'):
+                  im.resize((sz,sz),Image.LANCZOS).save(f'{d}/{f}.png')
+          PY
 
       - name: Bangun APK
         working-directory: /tmp/app/android
