@@ -1963,6 +1963,7 @@ function openDayMenu(ds){
   if(ds<=today())acts+=b('log','edit','Catat latihan untuk tanggal ini');
   const s=openSheet('<h3 class="sh-title">'+esc(longDate(d))+'</h3><p class="sh-msg">'+(pl?(pl.rest?'Hari istirahat':'Rencana: '+esc(pl.title||typeOf(pl.type).label)):'Belum ada rencana')+'</p>'+(ws.length?'<div class="stack-s">'+ws.map(w=>wcard(w,false)).join('')+'</div>':'')+'<div class="stack-s acts">'+acts+'</div>',{label:'Atur hari'});
   s.el.addEventListener('click',async e=>{
+    if(e.target.closest('[data-act="detail"]')){s.close();return;}
     const x=e.target.closest('[data-x]');if(!x)return;const k=x.dataset.x;
     if(k==='start'){s.close();startPlan();}
     else if(k==='edit'){s.close();setTimeout(()=>openPlanEditor(ds),60);}
@@ -2312,7 +2313,7 @@ const ACTIONS={
   manualHome:()=>{if(!(TS.active||TS.review))ui.catat.mode='manual';go('catat');},
   toHistory:()=>{ui.hist.tab='daftar';go('riwayat');},
   openResume:()=>go('catat'),
-  goDay:el=>{ui.prog.tab='jadwal';ui.prog.ws=startOfWeek(pdate(el.dataset.date));go('program');openDayMenu(el.dataset.date);},
+  goDay:el=>openDayMenu(el.dataset.date),
   goTargets:()=>{ui.prog.tab='target';go('program');},
   goProgram:()=>{ui.prog.tab='jadwal';ui.prog.ws=startOfWeek(new Date());go('program');},
   remProgram:()=>{const s=openSheet('<h3 class="sh-title">Hapus program Half Marathon?</h3><p class="sh-msg">Pilih apa yang dihapus. Catatan latihan yang kamu isi sendiri tidak ikut terhapus.</p><div class="stack-s"><button class="btn outline" type="button" data-x="plan">Hapus jadwalnya saja</button><button class="btn danger" type="button" data-x="all">Hapus jadwal dan catatan hasil impor</button><button class="btn ghost" type="button" data-close>Batal</button></div>',{center:true,label:'Hapus program'});s.el.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;removeProgram(x.dataset.x==='all');s.close();rerender();toast('Program dihapus.');});},
