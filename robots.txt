@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pacepath.github.io/sitemap.xml

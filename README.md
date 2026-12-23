@@ -1,12 +1,14 @@
 # PacePath
 
-Pencatat dan pendamping latihan lari harian. Aplikasi web statis (satu berkas `index.html`), data tersimpan di perangkat pengguna.
+Pencatat latihan dan program half marathon 30 minggu. Berjalan di browser, bisa dipasang di ponsel dan laptop, dan tetap terbuka tanpa internet.
 
-Termasuk program Half Marathon 4 Nov 2026 sampai 30 Mei 2027.
+- Halaman depan: https://pacepath.github.io/
+- Aplikasi: https://pacepath.github.io/app/
+- Contoh berisi data rekaan: https://pacepath.github.io/app/?demo=1
+- APK Android: https://github.com/PacePath/pacepath.github.io/releases/latest/download/PacePath.apk
 
-Bukan alat medis dan tidak menggantikan saran tenaga kesehatan.
+APK dibangun oleh GitHub Actions (`.github/workflows/android.yml`) dan selalu memuat versi terbaru situs.
 
-## APK Android
-Setiap rilis di tab Releases berisi `PacePath.apk` yang bisa dipasang di Android. Unduh terbaru: https://github.com/PacePath/pacepath.github.io/releases/latest/download/PacePath.apk
+Panduan sinkronisasi antarperangkat ada di [SINKRONISASI.md](SINKRONISASI.md).
 
-APK dibangun otomatis oleh GitHub Actions (`.github/workflows/android.yml`) dan memuat versi terbaru situs, jadi pembaruan aplikasi tidak perlu memasang ulang.
+PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan. Font: Archivo (SIL Open Font License 1.1).

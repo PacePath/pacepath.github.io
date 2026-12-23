@@ -1,38 +1,47 @@
 {
+ "id": "/",
  "name": "PacePath",
  "short_name": "PacePath",
- "description": "Pencatat dan pendamping latihan lari harian",
+ "description": "Pencatat latihan dan jadwal half marathon 30 minggu",
  "lang": "id",
- "start_url": "./",
- "scope": "./",
+ "start_url": "/app/",
+ "scope": "/",
  "display": "standalone",
- "orientation": "portrait",
- "id": "./",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
  "categories": [
   "health",
   "fitness",
   "sports"
  ],
- "background_color": "#FFFFFF",
- "theme_color": "#1F5FD6",
  "icons": [
   {
-   "src": "icon-192.png",
+   "src": "/icon-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-512.png",
+   "src": "/icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-maskable-512.png",
+   "src": "/icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Catat latihan",
+   "url": "/app/#catat"
+  },
+  {
+   "name": "Program",
+   "url": "/app/#program"
   }
  ]
 }
