@@ -209,6 +209,7 @@ h1,h2,h3{font-family:var(--f);font-stretch:106%;letter-spacing:-.022em;line-heig
 .rclock{font-size:52px;line-height:1}
 
 /* strip minggu */
+.days,.cal-g{touch-action:pan-y}
 .week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .dayb{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 0 7px;border-radius:14px;border:1px solid var(--line);background:var(--surface);min-height:80px;min-width:0;transition:border-color .15s,transform .12s}
 .dayb .dn{font-size:13px;font-weight:600;color:var(--muted)}.dayb .dd{font-size:22px;line-height:1.15}
@@ -269,7 +270,7 @@ h1,h2,h3{font-family:var(--f);font-stretch:106%;letter-spacing:-.022em;line-heig
 /* peta jejak */
 .heat{display:grid;grid-auto-flow:column;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,auto);gap:4px}
 .hm{display:block;aspect-ratio:1;border-radius:4px;background:var(--surface2)}
-.anim .heat .hm{animation:hmin .4s ease both;animation-delay:calc(var(--i,0)*5ms)}
+.heat.go .hm{animation:hmin .4s ease both;animation-delay:calc(var(--i,0)*5ms)}
 @keyframes hmin{from{opacity:0;transform:scale(.5)}}
 .hm.l1{background:color-mix(in srgb,var(--accent) 28%,var(--surface))}
 .hm.l2{background:color-mix(in srgb,var(--accent) 52%,var(--surface))}
@@ -468,10 +469,27 @@ input[aria-invalid="true"]{border-color:var(--danger)}
 #pp-install{display:none;align-items:center;gap:8px}
 #pp-install.on{display:flex}
 
-/* masuk layar: satu gerak pendek, hanya saat berpindah tab */
-.view.anim>*{animation:up .38s var(--e) both}
-.view.anim>*:nth-child(2){animation-delay:30ms}.view.anim>*:nth-child(3){animation-delay:60ms}.view.anim>*:nth-child(4){animation-delay:90ms}.view.anim>*:nth-child(n+5){animation-delay:120ms}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
+/* muncul saat digulir: kelas dipasang JS, dilepas setelah gerak selesai */
+.rv{opacity:0}
+.rv.in{animation:rvUp .62s var(--e) var(--d,0ms) both}
+.rv.rv-x.in{animation-name:rvX}
+.rv.rv-pop.in{animation-name:rvPop;animation-duration:.5s}
+@keyframes rvUp{from{opacity:0;transform:translateY(42px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rvX{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+@keyframes rvPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.slide-r{animation:slR .36s var(--e)}.slide-l{animation:slL .36s var(--e)}
+@keyframes slR{from{opacity:0;transform:translateX(56px)}}
+@keyframes slL{from{opacity:0;transform:translateX(-56px)}}
+.chart .cbar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .55s var(--e) both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes grow{from{transform:scaleY(0)}}
+.chart .line{stroke-dasharray:1;animation:trace 1s var(--e) both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hm[data-t]{cursor:pointer}.hm.pick{outline:2px solid var(--accent);outline-offset:1px}
+.heat-r{font-size:14.5px;color:var(--muted);min-height:22px}
+@supports (animation-timeline:scroll()){@media (max-width:699px) and (prefers-reduced-motion:no-preference){
+  .hello,.hero .date{animation:heroOut linear both;animation-timeline:scroll(nearest);animation-range:0 190px}
+  @keyframes heroOut{to{opacity:.1;transform:translateY(46px) scale(.94)}}
+  .hello{transform-origin:0 50%}}}
 
 @media (max-width:359px){.act-grid{grid-template-columns:repeat(3,1fr)}.tile:nth-child(7){grid-column:span 1}.hello{font-size:32px}.goal-main{flex-direction:column;align-items:flex-start}}
 
@@ -766,7 +784,7 @@ const EN_D={
 "Catat latihan, ikuti jadwal, dan lihat sejauh apa kamu sudah melangkah.":"Log workouts, follow a schedule, and see how far you have come.","Mau mulai dari mana?":"Where do you want to start?","Program half marathon":"Half marathon program","Jadwal kosong":"Empty schedule","Catat latihan bebas dan susun rencanamu sendiri.":"Log workouts freely and build your own plan.","Sudah punya akun? Masuk":"Already have an account? Sign in","Lihat dengan data contoh":"See it with sample data",
 "Layar penuh":"Full screen","Keluar dari layar penuh":"Exit full screen","Mode contoh: semua angka rekaan.":"Sample mode: every number is made up.","Pakai datamu sendiri":"Use your own data","Pilih minggu":"Pick a week",
 "Login email dimatikan di Supabase. Nyalakan Authentication, Sign In / Providers, Email.":"Email login is turned off in Supabase. Turn on Authentication, Sign In / Providers, Email.",
-"Sedikit":"Less","latihan":"workouts","Banyak":"More","Tema":"Theme","kkal":"kcal"
+"Ketuk satu kotak untuk melihat harinya.":"Tap a square to see that day.","tidak ada latihan":"no workout","Sedikit":"Less","latihan":"workouts","Banyak":"More","Tema":"Theme","kkal":"kcal"
 };
 
 /* pola untuk teks dinamis */
@@ -1169,7 +1187,8 @@ function installProgram(race){
   S.programId=PID;save();
 }
 /* hari Minggu terdekat yang memberi waktu 30 minggu penuh */
-function defaultRace(){const n=dayDiff(PROG_META.mulai,PROG_META.race);let d=addDays(new Date(),n);while(d.getDay()!==0)d=addDays(d,1);return dstr(d);}
+const RACEQ=(()=>{const m=location.search.match(/[?&]race=(\d{4}-\d{2}-\d{2})/);if(!m||m[1]<=today())return '';try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}return m[1];})();
+function defaultRace(){if(RACEQ)return RACEQ;const n=dayDiff(PROG_META.mulai,PROG_META.race);let d=addDays(new Date(),n);while(d.getDay()!==0)d=addDays(d,1);return dstr(d);}
 function removeProgram(withRecords){
   Object.keys(S.plan.overrides).forEach(k=>{const o=S.plan.overrides[k];if(o&&o.prog)delete S.plan.overrides[k];});
   if(withRecords)S.workouts=S.workouts.filter(w=>!w.imp);
@@ -1362,7 +1381,7 @@ function barChart(items,fmtAxis,intMode,W,H){
   const step=bw<34?2:1;
   items.forEach((it,i)=>{
     const h=it.value>0?Math.max(3,ih*it.value/max):0,w=Math.min(64,bw*.66),x=L+i*bw+(bw-w)/2,y=T+ih-h;
-    g+='<g class="bargrp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(String(it.tip).replace(/<[^>]+>/g,''))+'"><rect class="hit" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+ih+'"/><rect class="cbar" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/></g>';
+    g+='<g class="bargrp" style="--i:'+i+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(String(it.tip).replace(/<[^>]+>/g,''))+'"><rect class="hit" x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+ih+'"/><rect class="cbar" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/></g>';
     if((items.length-1-i)%step===0)g+='<text class="ax" x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(it.label)+'</text>';
   });
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Grafik batang">'+g+'</svg>';
@@ -1375,7 +1394,7 @@ function lineChart(pts,fmtAxis,W,H){
   let g='';
   for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,y=Y(v);g+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-6)+'" y="'+(y+3.5)+'" text-anchor="end">'+fmtAxis(v)+'</text>';}
   const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');
-  g+='<path class="area" d="'+d+' L'+X(pts.length-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+'Z"/><path class="line" d="'+d+'"/>';
+  g+='<path class="area" d="'+d+' L'+X(pts.length-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+'Z"/><path class="line" pathLength="1" d="'+d+'"/>';
   pts.forEach((p,i)=>{g+='<g class="ptgrp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(String(p.tip).replace(/<[^>]+>/g,''))+'"><circle class="hit" cx="'+X(i)+'" cy="'+Y(p.y)+'" r="14"/><circle class="pt" cx="'+X(i)+'" cy="'+Y(p.y)+'" r="4.5"/></g>';});
   const lab=(i,a)=>'<text class="ax" x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+a+'">'+esc(pts[i].label)+'</text>';
   g+=lab(0,pts.length>1?'start':'middle');if(pts.length>2)g+=lab(Math.floor((pts.length-1)/2),'middle');if(pts.length>1)g+=lab(pts.length-1,'end');
@@ -1839,7 +1858,7 @@ function openMove(ds){
 const raceFld=v=>'<label class="fld"><span class="lbl">Tanggal lomba</span><input type="date" name="race" value="'+v+'" min="'+dstr(addDays(new Date(),1))+'"><span class="hint">Jadwal dihitung mundur 30 minggu dari tanggal ini, dan bisa diganti nanti.</span><span class="err" data-err="race"></span></label>';
 function openAddProgram(){
   const ps=progStats();
-  const s=openSheet('<h3 class="sh-title">'+(ps?'Ganti tanggal lomba':'Pasang program half marathon')+'</h3><p class="sh-msg">'+(ps?'Seluruh jadwal program ikut bergeser. Latihan yang sudah dicatat tidak berubah.':'204 sesi dalam 30 minggu. Rencana yang sudah kamu buat sendiri tidak ditimpa.')+'</p><form class="wform" novalidate>'+raceFld(ps?ps.race:defaultRace())+'<div class="row-btns"><button class="btn ghost" type="button" data-close>Batal</button><button class="btn primary" type="submit">'+(ps?'Geser jadwal':'Pasang')+'</button></div></form>',{label:'Program',center:true});
+  const s=openSheet('<h3 class="sh-title">'+(ps?'Ganti tanggal lomba':'Pasang program half marathon')+'</h3><p class="sh-msg">'+(ps?'Seluruh jadwal program ikut bergeser. Latihan yang sudah dicatat tidak berubah.':'204 sesi dalam 30 minggu. Rencana yang sudah kamu buat sendiri tidak ditimpa.')+'</p><form class="wform" novalidate>'+raceFld(RACEQ||(ps?ps.race:defaultRace()))+'<div class="row-btns"><button class="btn ghost" type="button" data-close>Batal</button><button class="btn primary" type="submit">'+(ps?'Geser jadwal':'Pasang')+'</button></div></form>',{label:'Program',center:true});
   $('form',s.el).addEventListener('submit',e=>{e.preventDefault();const v=e.target.elements.race.value;if(!v||v<=today()){$('[data-err="race"]',s.el).textContent='Pilih tanggal setelah hari ini.';return;}
     installProgram(v);ui.prog.ws=null;s.close();rerender();toast('Program dipasang. Lomba: '+dateLabel(v)+'.');});
 }
@@ -2136,22 +2155,22 @@ const ACTIONS={
   tStart,tPause,tResume,tFinish,tCancel,
   discardReview:async()=>{const ok=await confirmBox({title:'Buang ringkasan ini?',msg:'Latihan yang barusan dicatat tidak akan disimpan.',ok:'Buang',danger:true});if(ok){TS.review=null;saveTimer();renderCatat();toast('Ringkasan dibuang.');}},
   logDay:el=>{ui.catat.mode='manual';ui.catat.draft={date:el.dataset.date};go('catat');},
-  progTab:el=>{ui.prog.tab=el.dataset.tab;renderProgram();},
+  progTab:el=>{ui.prog.tab=el.dataset.tab;renderProgram();revealView();},
   addProgram:openAddProgram,
   openWeek:el=>{ui.prog.tab='jadwal';ui.prog.ws=startOfWeek(addDays(pdate(el.dataset.date),2));go('program');},
   fullscreen:()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}},
-  weekPrev:()=>{ui.prog.ws=addDays(ui.prog.ws,-7);renderProgram();},
-  weekNext:()=>{ui.prog.ws=addDays(ui.prog.ws,7);renderProgram();},
+  weekPrev:()=>{ui.prog.ws=addDays(ui.prog.ws,-7);renderProgram();slide('.days',-1);},
+  weekNext:()=>{ui.prog.ws=addDays(ui.prog.ws,7);renderProgram();slide('.days',1);},
   weekNow:()=>{ui.prog.ws=startOfWeek(new Date());renderProgram();},
   dayMenu:el=>openDayMenu(el.dataset.date),
   addGoal:()=>openGoalEditor(null),
   goalEdit:el=>openGoalEditor(el.dataset.id),
   goalDel:async el=>{const g=S.goals.find(x=>x.id===el.dataset.id);const ok=await confirmBox({title:'Hapus target ini?',msg:goalLabel(g),ok:'Hapus',danger:true});if(ok){S.goals=S.goals.filter(x=>x!==g);save();rerender();toast('Target dihapus.');}},
-  histTab:el=>{ui.hist.tab=el.dataset.tab;renderHistory();},
+  histTab:el=>{ui.hist.tab=el.dataset.tab;fxFresh=true;renderHistory();fxFresh=false;revealView();},
   fType:el=>{ui.hist.type=el.dataset.type;renderHistory();},
   clearFilters:()=>{ui.hist.type='all';ui.hist.range='all';ui.hist.from='';ui.hist.to='';renderHistory();},
-  calPrev:()=>{const m=ui.hist.month;ui.hist.month=new Date(m.getFullYear(),m.getMonth()-1,1,12);renderHistory();},
-  calNext:()=>{const m=ui.hist.month;ui.hist.month=new Date(m.getFullYear(),m.getMonth()+1,1,12);renderHistory();},
+  calPrev:()=>{const m=ui.hist.month;ui.hist.month=new Date(m.getFullYear(),m.getMonth()-1,1,12);renderHistory();slide('.cal-g',-1);},
+  calNext:()=>{const m=ui.hist.month;ui.hist.month=new Date(m.getFullYear(),m.getMonth()+1,1,12);renderHistory();slide('.cal-g',1);},
   calDay:el=>{ui.hist.day=el.dataset.date;renderHistory();},
   metric:el=>{ui.hist.metric=el.dataset.m;renderHistory();},
   weeks:el=>{ui.hist.weeks=+el.dataset.n;renderHistory();},
@@ -2192,6 +2211,7 @@ function init(){
   setInterval(tick,250);setInterval(reminderTick,15000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();reminderTick();}});
   if(!DEMO&&!S.profile.onboarded)openOnboarding();
+  else if(!DEMO&&RACEQ)setTimeout(openAddProgram,500);
   if(DEMO){const b=$('#demo-bar');b.hidden=false;if(EMBED)b.lastElementChild.remove();}
   const fs=$('#fs-btn');if(!document.fullscreenEnabled)fs.remove();else{fs.innerHTML=ic('full');document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;fs.innerHTML=ic(on?'unfull':'full');fs.setAttribute('aria-label',on?'Keluar dari layar penuh':'Layar penuh');});}
   let rw=innerWidth,rt=0;window.addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(ui.view==='riwayat'&&ui.hist.tab==='kemajuan')mountCharts($('#v-riwayat'));},160);});
@@ -2430,10 +2450,10 @@ function heatHTML(){
     const o=by[ds];let lv=0;
     if(o){lv=o.m<=0?1:o.m<20?1:o.m<45?2:o.m<75?3:4;}
     const tt=shortDate(d)+(o?' · '+(o.m>0?nf0.format(o.m)+' menit':o.n+' latihan'):'');
-    cells+='<i class="hm l'+lv+(ds===ts?' td':'')+'" title="'+esc(tt)+'" style="--i:'+(c*7+r)+'"></i>';
+    cells+='<i class="hm l'+lv+(ds===ts?' td':'')+'" title="'+esc(tt)+'" data-t="'+esc(tt+(o?'':' · tidak ada latihan'))+'" style="--i:'+(c*7+r)+'"></i>';
   }
   return '<section class="card a-heat"><div class="card-h"><h2>Jejak 12 minggu</h2></div><div class="heat" role="img" aria-label="Jejak 12 minggu">'+cells+'</div>'+
-    '<div class="heat-leg"><span>Sedikit</span><i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i><span>Banyak</span></div></section>';
+    '<div class="heat-leg"><span>Sedikit</span><i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i><span>Banyak</span></div><p class="heat-r" aria-live="polite">Ketuk satu kotak untuk melihat harinya.</p></section>';
 }
 
 /* ---- bahasa ---- */
@@ -2469,14 +2489,34 @@ function onScroll(){
   else if(accY<-20)setNav(true);
 }
 mainEl.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
-let animT=0;
-function fxOnGo(pi,ni){
+/* ---- muncul saat digulir ---- */
+let rvIO=null;
+const RV_BOX='.prof-c,.c-left,.h-cal,.p-side,.p-sched,.days,.week-strip,.act-grid';
+const RV_IN=':scope>*,.prof-c>*,.c-left>*,.h-cal>*,.p-side>*,.p-sched>*,.days>*,.week-strip>*,.act-grid>*,.grp .wcard,.a-recent .wcard,.badge,.cmp>*';
+function revealView(){
+  if(rvIO){rvIO.disconnect();rvIO=null;}
   const v=$('#v-'+ui.view);
+  $$('.heat',v).forEach(h=>{if(!reduceMotion)whenSeen(h,()=>h.classList.add('go'));});
+  if(reduceMotion||!('IntersectionObserver' in window))return;
+  rvIO=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const n=e.target;rvIO.unobserve(n);n.style.setProperty('--d',Math.min(k++,6)*45+'ms');n.classList.add('in');});},{root:mainEl,rootMargin:'0px 0px -7% 0px'});
+  $$(RV_IN,v).forEach(n=>{
+    if(n.matches(RV_BOX)||!n.offsetParent)return;
+    n.classList.add('rv');if(n.matches('.wcard,.daycard'))n.classList.add('rv-x');else if(n.matches('.dayb,.tile,.badge'))n.classList.add('rv-pop');
+    rvIO.observe(n);
+  });
+}
+document.addEventListener('animationend',e=>{const n=e.target;if(n.classList&&n.classList.contains('rv')&&/^rv/.test(e.animationName)){n.classList.remove('rv','in','rv-x','rv-pop');n.style.removeProperty('--d');}else if(/^sl[RL]$/.test(e.animationName))n.classList.remove('slide-r','slide-l');});
+function slide(sel,dir){const n=$(sel);if(n&&!reduceMotion)n.classList.add(dir>0?'slide-r':'slide-l');}
+/* geser jari kiri/kanan: ganti minggu di Program, ganti bulan di Kalender */
+{let x0=0,y0=0,box=null;
+ mainEl.addEventListener('touchstart',e=>{box=e.target.closest('.days,.cal-g');x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ mainEl.addEventListener('touchend',e=>{if(!box)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0,cal=box.matches('.cal-g');box=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6)return;ACTIONS[cal?(dx<0?'calNext':'calPrev'):(dx<0?'weekNext':'weekPrev')]();},{passive:true});}
+document.addEventListener('click',e=>{const c=e.target.closest('.hm[data-t]');if(!c)return;const r=c.closest('.card').querySelector('.heat-r');$$('.hm.pick').forEach(n=>n.classList.remove('pick'));c.classList.add('pick');if(r)r.textContent=c.dataset.t;});
+
+function fxOnGo(pi,ni){
   navEl.style.setProperty('--ni',ni);navEl.dataset.ni=ni;
   setNav(true);lastY=0;accY=0;sprog.style.transform='scaleX(0)';topOn=upOn=false;topEl.classList.remove('scrolled');totop.classList.remove('show');
-  if(reduceMotion||pi===ni)return;
-  clearTimeout(animT);$$('.view.anim').forEach(x=>x.classList.remove('anim'));void v.offsetWidth;v.classList.add('anim');
-  animT=setTimeout(()=>v.classList.remove('anim'),1100);
+  revealView();
 }
 totop.innerHTML=ic('up');
 

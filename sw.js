@@ -1,5 +1,5 @@
 /* PacePath: tetap terbuka tanpa internet. Halaman: jaringan dulu (maks. 3 detik), lalu simpanan. Berkas statis: simpanan dulu. */
-const C='pacepath-459081a5ca';
+const C='pacepath-8dbd14f2b5';
 const PRE=['/','/app/','/manifest.webmanifest','/fonts/archivo.woff2','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
