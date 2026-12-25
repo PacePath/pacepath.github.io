@@ -11,4 +11,4 @@ APK dibangun oleh GitHub Actions (`.github/workflows/android.yml`) dan selalu me
 
 Panduan sinkronisasi antarperangkat ada di [SINKRONISASI.md](SINKRONISASI.md).
 
-PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan. Font: Archivo (SIL Open Font License 1.1).
+PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan. Font: Plus Jakarta Sans dan Archivo (SIL Open Font License 1.1).
