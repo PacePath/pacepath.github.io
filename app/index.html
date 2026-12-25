@@ -767,6 +767,10 @@ h1,h2,h3{font-stretch:normal;letter-spacing:-.018em;word-spacing:.05em}
 @media (min-width:1100px) and (max-height:800px){.hello{font-size:42px}.dayb{min-height:178px}.dayb .di{width:36px;height:36px;margin:6px 0}}
 @media (max-width:359px){.badges{grid-template-columns:1fr}}
 .a-today .pill{background:rgba(5,20,66,.34)}
+.vol{display:flex;align-items:center;gap:12px;color:var(--muted)}.vol input{flex:1;height:34px;min-height:0;padding:0;border:0;background:none;accent-color:var(--accent);cursor:pointer}
+.au-card.muted .row-sw,.au-card.muted .fld{opacity:.5}
+@media (max-width:359px){#topbar .wm{display:none}}
+@media (min-width:1100px){#topbar .tb-r{gap:4px}}
 
 </style>
 </head>
@@ -776,7 +780,7 @@ h1,h2,h3{font-stretch:normal;letter-spacing:-.018em;word-spacing:.05em}
   <div id="sprog" aria-hidden="true"></div>
   <header id="topbar">
     <div class="brand"><img id="brand-mark" class="lg-l" alt="" width="40" height="36"><img id="brand-mark-d" class="lg-d" alt="" width="40" height="36"><span class="wm" aria-label="PacePath"><b class="w1">Pace</b><b class="w2">Path</b></span></div>
-    <div class="tb-r"><button class="icon-btn lang-btn" id="lang-btn" type="button" data-act="toggleLang" aria-label="Ganti bahasa">ID</button><button class="icon-btn" id="theme-btn" type="button" data-act="toggleTheme" aria-label="Ganti tema"></button><button class="icon-btn" id="fs-btn" type="button" data-act="fullscreen" aria-label="Layar penuh"></button></div>
+    <div class="tb-r"><button class="icon-btn lang-btn" id="lang-btn" type="button" data-act="toggleLang" aria-label="Ganti bahasa">ID</button><button class="icon-btn" id="au-btn" type="button" data-act="audio" aria-label="Matikan suara"></button><button class="icon-btn" id="theme-btn" type="button" data-act="toggleTheme" aria-label="Ganti tema"></button><button class="icon-btn" id="fs-btn" type="button" data-act="fullscreen" aria-label="Layar penuh"></button></div>
   </header>
   <main id="main">
     <section id="v-beranda" class="view" hidden aria-label="Beranda"></section>
@@ -942,7 +946,7 @@ const EN_D={
 "Catat latihan, ikuti jadwal, dan lihat sejauh apa kamu sudah melangkah.":"Log workouts, follow a schedule, and see how far you have come.","Mau mulai dari mana?":"Where do you want to start?","Program half marathon":"Half marathon program","Jadwal kosong":"Empty schedule","Catat latihan bebas dan susun rencanamu sendiri.":"Log workouts freely and build your own plan.","Sudah punya akun? Masuk":"Already have an account? Sign in","Lihat dengan data contoh":"See it with sample data",
 "Layar penuh":"Full screen","Keluar dari layar penuh":"Exit full screen","Mode contoh: semua angka rekaan.":"Sample mode: every number is made up.","Pakai datamu sendiri":"Use your own data","Pilih minggu":"Pick a week",
 "Login email dimatikan di Supabase. Nyalakan Authentication, Sign In / Providers, Email.":"Email login is turned off in Supabase. Turn on Authentication, Sign In / Providers, Email.",
-"Ketuk satu kotak untuk melihat harinya.":"Tap a square to see that day.","tidak ada latihan":"no workout","Aktivitas luar ruang":"Outdoor activity","Jenis permainan":"Game type","Tunggal":"Singles","Ganda":"Doubles","Latihan teknik":"Drills","Hiking":"Hiking","Kemah":"Camping","Dibanding catatanmu":"Against your own log","Dicatat dengan pencatat waktu.":"Recorded with the timer.","Diisi manual.":"Entered manually.","Bagikan":"Share","Latihan sebelumnya":"Previous workout","Latihan berikutnya":"Next workout","Latihan sejenis":"Similar workouts","Gambar hasil latihan diunduh.":"Workout image downloaded.","Gambar tidak bisa dibuat di browser ini.":"This browser cannot create the image.","Ikon = latihan tercatat · cincin = rencana":"Icon = logged workout · ring = plan","Terakhir kali":"Last time","Belum ada catatan untuk olahraga ini. Yang pertama akan muncul di sini.":"Nothing logged for this sport yet. Your first one will show up here.","Sedikit":"Less","latihan":"workouts","Banyak":"More","Tema":"Theme","kkal":"kcal"
+"Ketuk satu kotak untuk melihat harinya.":"Tap a square to see that day.","tidak ada latihan":"no workout","Aktivitas luar ruang":"Outdoor activity","Jenis permainan":"Game type","Tunggal":"Singles","Ganda":"Doubles","Latihan teknik":"Drills","Hiking":"Hiking","Kemah":"Camping","Dibanding catatanmu":"Against your own log","Dicatat dengan pencatat waktu.":"Recorded with the timer.","Diisi manual.":"Entered manually.","Bagikan":"Share","Latihan sebelumnya":"Previous workout","Latihan berikutnya":"Next workout","Latihan sejenis":"Similar workouts","Gambar hasil latihan diunduh.":"Workout image downloaded.","Gambar tidak bisa dibuat di browser ini.":"This browser cannot create the image.","Ikon = latihan tercatat · cincin = rencana":"Icon = logged workout · ring = plan","Terakhir kali":"Last time","Belum ada catatan untuk olahraga ini. Yang pertama akan muncul di sini.":"Nothing logged for this sport yet. Your first one will show up here.","Tampilan":"Appearance","Suara":"Sound","Matikan semua":"Mute all","Nyalakan":"Turn on","Nyalakan suara":"Turn sound on","Matikan suara":"Turn sound off","Suara dimatikan.":"Sound off.","Suara dinyalakan.":"Sound on.","Musik latar":"Background music","Lembut, dan berhenti saat pencatat waktu berjalan.":"Soft, and it stops while the timer is running.","Efek suara dan getar":"Sound effects and vibration","Bunyi singkat saat mengetuk, menyimpan, dan mencapai target.":"Short sounds when you tap, save, and reach a goal.","Volume":"Volume","Sedikit":"Less","latihan":"workouts","Banyak":"More","Tema":"Theme","kkal":"kcal"
 };
 
 /* pola untuk teks dinamis */
@@ -1231,6 +1235,8 @@ const ICONS={
  swim:'<circle cx="16.5" cy="6" r="1.8"/><path d="M5 12.5l5-3 4 2.5M2.5 17c2 0 2-1.3 4.5-1.3S9.5 17 12 17s2.5-1.3 5-1.3 2 1.3 4.500 1.3M2.5 21c2 0 2-1.3 4.5-1.3S9.5 21 12 21s2.5-1.3 5-1.3 2 1.3 4.5 1.3"/>',
  shuttle:'<path d="M9.5 14.500L6 4.500M14.500 14.500L18 4.500M12 14V3.500M6 4.500c2-1.300 4-1.300 6-1 2-.3 4-.3 6 1M7.700 9.500h8.600"/><path d="M8.500 14.500h7v2.500a3.500 3.500 0 0 1-7 0z"/>',
  mount:'<path d="M2.500 19.500L9 7l4 7.500 2.500-4 6 9z"/><path d="M6.700 11.500l2.300 1.500 2-1.700"/><circle cx="17.500" cy="5.500" r="1.800"/>',
+ vol:'<path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',
+ mute:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 10l5 5M21 10l-5 5"/>',
  star:'<path d="M12 3l2.6 5.9 6.400.6-4.800 4.300 1.400 6.300L12 16.800 6.400 20.100l1.400-6.300L3 9.500l6.400-.6z"/>',
  flame:'<path d="M12 3c.5 3 4.500 5 4.500 9.500a4.500 4.500 0 0 1-9 0c0-2 1-3.200 2-4 0 1.800.8 2.800 1.800 2.800C11.300 8.700 11 6 12 3z"/>',
  check:'<path d="M5 12.500l4.500 4.500L19 7"/>',
@@ -1506,12 +1512,7 @@ function confetti(big){
     if(k<2200)requestAnimationFrame(f);else ctx.clearRect(0,0,c.width,c.height);
   })(t0);
 }
-let actx=null;
-function beep(freq,dur){
-  if(!S.profile.sound)return;
-  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=freq||660;g.gain.value=.06;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(dur||.12));}catch(e){}
-}
-function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function buzz(p){if(S&&!S.profile.sound)return;try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
 function countUp(el,now){
   const to=parseFloat(el.dataset.to)||0,dec=+el.dataset.dec||0;
   const fmt=v=>new Intl.NumberFormat(NUMLOC(),{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);
@@ -1582,6 +1583,160 @@ function bindChart(root,items){
   root.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('[data-i]');if(n){e.preventDefault();sel(+n.dataset.i);}}});
   sel(items.length-1);
 }
+/* ===== Suara: musik latar & efek ketuk. Semuanya disintesis di perangkat, tanpa berkas audio. =====
+   Nada efek memakai tangga pentatonik D, kunci yang sama dengan musiknya, jadi selalu selaras. */
+const AKEY='pacepath.audio';
+const AU=(()=>{const d={mute:false,music:true,vol:40};try{return Object.assign(d,JSON.parse(LS.getItem(AKEY)||'{}'));}catch(e){return d;}})();
+const auSave=()=>{try{LS.setItem(AKEY,JSON.stringify(AU));}catch(e){}};
+const auOff=()=>EMBED||AU.mute;
+let AC=null,busM=null,busS=null,mBuf=null,mBufP=null,mSrc=null,mGain=null,greeted=false,lastFx=0;
+const fxLog=[];
+/* penguat harus mulai dari 0: nilai bawaannya 1 dan bisa lolos satu sampel sebagai bunyi klik */
+const env0=c=>{const g=c.createGain();g.gain.value=0;return g;};
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const PENTA=[62,64,66,69,71],penta=i=>{i=Math.max(0,Math.round(i));return PENTA[i%5]+12*Math.floor(i/5);};
+const volOf=()=>Math.pow(Math.max(0,Math.min(100,AU.vol))/100,1.4);
+
+/* ---- pembentuk bunyi ---- */
+function mallet(c,out,m,t,g,len,bright){
+  const f=mtof(m);len=len||.5;
+  [[1,1,len],[bright?2:3.98,bright?.35:.18,len*.32]].forEach(h=>{const o=c.createOscillator(),a=env0(c);o.type='sine';o.frequency.value=f*h[0];a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g*h[1],t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+h[2]);o.connect(a);a.connect(out);o.start(t);o.stop(t+h[2]+.03);});
+}
+function noiseBuf(c){const b=c.createBuffer(1,Math.round(c.sampleRate*.4),c.sampleRate),d=b.getChannelData(0);let s=7;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=s/1073741823.5-1;}return b;}
+function puff(c,out,t,type,f0,f1,g,len){
+  const n=c.createBufferSource(),f=c.createBiquadFilter(),a=env0(c);n.buffer=c._n||(c._n=noiseBuf(c));f.type=type;f.Q.value=type==='bandpass'?1.1:.5;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+len);
+  a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+Math.min(.03,len*.3));a.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(f);f.connect(a);a.connect(out);n.start(t);n.stop(t+len+.02);
+}
+/* daftar efek: (konteks, keluaran, waktu, nada) */
+const FX={
+  tick:(c,o,t)=>mallet(c,o,81,t,.10,.09),
+  nav:(c,o,t,i)=>{mallet(c,o,penta(i+3),t,.17,.34);mallet(c,o,penta(i+5),t+.055,.10,.3);},
+  note:(c,o,t,i)=>mallet(c,o,penta(i),t,.17,.42),
+  scrub:(c,o,t,i)=>mallet(c,o,penta(i),t,.075,.16),
+  on:(c,o,t)=>{mallet(c,o,69,t,.14,.18);mallet(c,o,76,t+.07,.14,.26);},
+  off:(c,o,t)=>{mallet(c,o,71,t,.13,.18);mallet(c,o,64,t+.07,.12,.24);},
+  open:(c,o,t)=>{puff(c,o,t,'bandpass',500,1900,.07,.16);mallet(c,o,74,t+.03,.12,.3);},
+  close:(c,o,t)=>{puff(c,o,t,'bandpass',1500,420,.055,.14);mallet(c,o,62,t+.02,.10,.18);},
+  swish:(c,o,t)=>puff(c,o,t,'bandpass',700,2600,.34,.17),
+  start:(c,o,t)=>[62,69,74].forEach((m,i)=>mallet(c,o,m,t+i*.09,.19,.5,true)),
+  pause:(c,o,t)=>[69,64].forEach((m,i)=>mallet(c,o,m,t+i*.09,.16,.34)),
+  finish:(c,o,t)=>[74,71,69,74].forEach((m,i)=>mallet(c,o,m,t+i*.1,.17,.55,true)),
+  success:(c,o,t)=>[62,66,69,74,78].forEach((m,i)=>mallet(c,o,m,t+i*.075,.17,.7,true)),
+  fanfare:(c,o,t)=>{[62,66,69,74,69,74,78,81].forEach((m,i)=>mallet(c,o,m,t+i*.095,.17,.7,true));[62,66,69,74].forEach(m=>mallet(c,o,m+12,t+.82,.07,1.5,true));puff(c,o,t+.78,'highpass',5000,9000,.035,.6);},
+  drop:(c,o,t)=>[66,62,57].forEach((m,i)=>mallet(c,o,m,t+i*.08,.14,.3)),
+  error:(c,o,t)=>[57,56].forEach((m,i)=>mallet(c,o,m,t+i*.11,.15,.2)),
+  bell:(c,o,t)=>[78,74,78,74].forEach((m,i)=>mallet(c,o,m,t+i*.17,.2,.8,true)),
+  spark:(c,o,t)=>[74,78,81,86].forEach((m,i)=>mallet(c,o,m,t+i*.05,.09,.45)),
+  hello:(c,o,t)=>[62,69,71,74,81].forEach((m,i)=>mallet(c,o,m,t+i*.11,.15,.9,true))
+};
+
+/* ---- musik: 16 birama asli, 104 ketuk per menit, dirender sekali lalu diulang ---- */
+const BEAT=60/104,BAR=BEAT*4,LOOP=BAR*16;
+function compose(c,out){
+  const dry=c.createGain(),dl=c.createDelay(1),fb=c.createGain(),wet=c.createGain();dl.delayTime.value=BEAT*.75;fb.gain.value=.3;wet.gain.value=.24;
+  dry.connect(out);dry.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(out);
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1300;lp.connect(out);
+  /* [bas, akor...] */
+  const CH=[[38,62,66,69,76],[38,62,66,69,76],[35,62,66,69,71],[35,62,66,69,71],[43,59,62,66,71],[43,59,62,66,71],[45,62,64,69,71],[45,61,64,69,71],[40,59,62,67,71],[45,61,64,67,69],[42,61,64,66,69],[35,62,66,69,71],[43,59,62,66,71],[45,62,64,69,74],[38,62,66,69,76],[38,62,66,69,74]];
+  const RH=[[0,1.5,2.5,3],[.5,1.5,2,3.5],[0,1,2.5,3.5],[.5,1.5,2.5,3]];
+  /* melodi separuh kedua: [birama, ketuk, nada, panjang] */
+  const ME=[[8,0,78,1.2],[8,1.5,76,.6],[8,2.5,74,1],[9,0,76,1.4],[9,2,73,.8],[10,0,73,1],[10,1.5,76,.6],[10,2.5,78,1],[11,0,74,1.8],[12,0,78,1.2],[12,1.5,81,.6],[12,2.5,83,1],[13,0,81,1.4],[13,2,76,.8],[14,0,78,2.2],[15,2,74,.6],[15,3,76,.6]];
+  let s=11;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  CH.forEach((ch,b)=>{
+    const t=b*BAR+.02;
+    ch.slice(1).forEach((m,k)=>[-4,4].forEach(d=>{const o=c.createOscillator(),g=env0(c);o.type='triangle';o.frequency.value=mtof(m);o.detune.value=d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.030,t+.5);g.gain.setValueAtTime(.030,t+BAR-.25);g.gain.linearRampToValueAtTime(0,t+BAR+.45);o.connect(g);g.connect(lp);o.start(t);o.stop(t+BAR+.5);}));
+    [[0,1.3],[1.5,.7],[2.5,1.1]].forEach(n=>{const o=c.createOscillator(),g=env0(c),a=t+n[0]*BEAT;o.type='triangle';o.frequency.value=mtof(ch[0]+(n[0]===1.5?12:0));g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.13,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+n[1]*BEAT);o.connect(g);g.connect(lp);o.start(a);o.stop(a+n[1]*BEAT+.05);});
+    RH[b%4].forEach(p=>mallet(c,dry,ch[1+Math.floor(rnd()*4)]+12,t+p*BEAT+rnd()*.008,(b<8?.075:.05)*(.8+rnd()*.4),.6));
+    if(b>1)[0,2].forEach(p=>{const o=c.createOscillator(),g=env0(c),a=t+p*BEAT;o.frequency.setValueAtTime(115,a);o.frequency.exponentialRampToValueAtTime(46,a+.09);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.17,a+.004);g.gain.exponentialRampToValueAtTime(.001,a+.2);o.connect(g);g.connect(out);o.start(a);o.stop(a+.22);});
+    if(b>3)[1,3].forEach(p=>puff(c,out,t+p*BEAT,'bandpass',2100,1700,.11,.1));
+    if(b>1)for(let k=0;k<8;k++)puff(c,out,t+k*.5*BEAT,'highpass',6500,7000,k%2?.075:.035,.055);
+  });
+  ME.forEach(n=>mallet(c,dry,n[2],n[0]*BAR+.02+n[1]*BEAT,.075,Math.max(.5,n[3]*BEAT*1.3),true));
+}
+function renderMusic(){
+  if(mBufP)return mBufP;
+  mBufP=(async()=>{
+    const SR=24000,N=Math.round(LOOP*SR),OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new OC(1,N+SR*2,SR);
+    compose(c,c.destination);
+    const r=await new Promise((ok,no)=>{c.oncomplete=e=>ok(e.renderedBuffer);const p=c.startRendering();if(p&&p.catch)p.catch(no);}),d=r.getChannelData(0),b=AC.createBuffer(1,N,SR),o=b.getChannelData(0);
+    o.set(d.subarray(0,N));for(let i=N;i<d.length;i++)o[i-N]+=d[i]; /* gema akhir disambung ke awal supaya ulangannya mulus */
+    return mBuf=b;
+  })();
+  mBufP.catch(()=>{mBufP=null;});return mBufP;
+}
+
+/* ---- pemutar ---- */
+function auInit(){
+  if(AC)return AC;try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+  const lim=AC.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.12;lim.connect(AC.destination);
+  busM=AC.createGain();busS=AC.createGain();busM.connect(lim);busS.connect(lim);auLevels();return AC;
+}
+function auLevels(){if(!AC)return;const v=volOf(),t=AC.currentTime;busM.gain.setTargetAtTime(v*1.4,t,.05);busS.gain.setTargetAtTime(v*1.4,t,.02);}
+/* musik berhenti saat pencatat waktu berjalan, supaya tidak bertabrakan dengan lagu lari pengguna */
+const musicWanted=()=>!auOff()&&AU.music&&!document.hidden&&!(TS&&TS.active);
+let mTok=0;
+async function musicSync(){
+  if(!AC||AC.state!=='running')return;const tok=++mTok;
+  if(musicWanted()){
+    if(mSrc)return;let b;try{b=await renderMusic();}catch(e){return;}
+    if(tok!==mTok||mSrc||!musicWanted())return;
+    mSrc=AC.createBufferSource();mSrc.buffer=b;mSrc.loop=true;mGain=AC.createGain();const t=AC.currentTime;mGain.gain.setValueAtTime(0,t);mGain.gain.linearRampToValueAtTime(1,t+3);mSrc.connect(mGain);mGain.connect(busM);mSrc.start(t);
+  }else if(mSrc){
+    const s=mSrc,g=mGain,t=AC.currentTime;mSrc=mGain=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+(document.hidden?.08:.7));s.stop(t+.8);
+  }
+}
+function sfx(name,i){
+  if(auOff()||!S||!S.profile.sound||!FX[name]||!AC)return;
+  const n=performance.now();if(n-lastFx<(name==='scrub'?55:35))return;lastFx=n;
+  const go=()=>{try{FX[name](AC,busS,AC.currentTime+.004,i||0);}catch(e){}};
+  fxLog.push(name);if(fxLog.length>60)fxLog.shift();
+  if(AC.state==='running')go();else AC.resume().then(go).catch(()=>{});
+}
+/* browser baru mengizinkan suara setelah sentuhan pertama */
+function auUnlock(){
+  if(auOff()||!auInit())return;
+  const ready=()=>{if(AC.state!=='running')return;if(!greeted){greeted=true;if(AU.music&&S.profile.sound){lastFx=0;sfx('hello');lastFx=performance.now()+500;}}musicSync();};
+  if(AC.state==='running')ready();else AC.resume().then(ready).catch(()=>{});
+}
+['pointerup','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!greeted||(AC&&AC.state!=='running'))auUnlock();},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>musicSync());
+
+/* bunyi menurut bagian yang diketuk */
+const idx=n=>Array.prototype.indexOf.call(n.parentNode.children,n);
+document.addEventListener('click',e=>{
+  const q=s=>e.target.closest(s);let n;
+  if(q('[data-act="audio"],[data-act^="t"][data-act$="t"],[data-act="tPause"],[data-act="tResume"],[data-act="tFinish"],button[type="submit"]')&&!q('[data-act="target"]'))return;
+  if(n=q('.nav-b'))return sfx('nav',idx(n));
+  if(n=q('.hm[data-t]'))return sfx('note',2+2*((n.className.match(/\bl(\d)/)||[0,0])[1]));
+  if(n=q('.rd-bars button'))return sfx('note',Math.round(parseFloat(n.firstChild.style.height)/12));
+  if(n=q('.bargrp')){const b=n.querySelector('.cbar');return sfx('note',b?Math.round((+b.getAttribute('height')||0)/24):3);}
+  if(n=q('.dayb,.daycard'))return sfx('note',1+idx(n));
+  if(n=q('.calday'))return sfx('note',1+idx(n)%7);
+  if(n=q('.tile,.mt,.fchip,.seg button'))return sfx('note',3+idx(n));
+  if(q('[data-go],[data-act="weekPrev"],[data-act="weekNext"],[data-act="calPrev"],[data-act="calNext"],[data-act="toTop"]'))return sfx('swish');
+  if(q('[data-close],[data-r="0"]'))return sfx('close');
+  if(n=q('[data-r="1"]'))return sfx(n.classList.contains('danger')?'drop':'on');
+  if(q('.quote'))return sfx('spark');
+  if(q('.badge'))return sfx('spark');
+  if(q('.wcard,.hrec,[data-act="addGoal"],[data-act="addProgram"],[data-act="remAdd"]'))return sfx('open');
+  if(q('button,a,summary'))return sfx('tick');
+},true);
+document.addEventListener('change',e=>{if(e.target.matches('.switch input,.check input')&&!['music','sound'].includes(e.target.dataset.chg))sfx(e.target.checked?'on':'off');},true);
+
+function auBtn(){const b=$('#au-btn');if(!b)return;if(EMBED){b.remove();return;}b.innerHTML=ic(AU.mute?'mute':'vol');b.setAttribute('aria-label',AU.mute?'Nyalakan suara':'Matikan suara');b.setAttribute('aria-pressed',String(!AU.mute));}
+function auToggle(){
+  AU.mute=!AU.mute;auSave();auBtn();
+  if(AU.mute){musicSync();}else{auUnlock();lastFx=0;sfx('on');}
+  if(ui.view==='profil')rerender();toast(AU.mute?'Suara dimatikan.':'Suara dinyalakan.');
+}
+function audioCardHTML(){
+  if(EMBED)return '';
+  const sw=(k,t,d,on)=>'<label class="row-sw"><span>'+t+'<small>'+d+'</small></span><span class="switch"><input type="checkbox" data-chg="'+k+'"'+(on?' checked':'')+'><span></span></span></label>';
+  return '<section class="card au-card'+(AU.mute?' muted':'')+'"><div class="card-h"><h2>Suara</h2><button class="btn soft sm" type="button" data-act="audio">'+ic(AU.mute?'mute':'vol')+(AU.mute?'Nyalakan':'Matikan semua')+'</button></div>'+
+    sw('music','Musik latar','Lembut, dan berhenti saat pencatat waktu berjalan.',AU.music)+sw('sound','Efek suara dan getar','Bunyi singkat saat mengetuk, menyimpan, dan mencapai target.',S.profile.sound)+
+    '<label class="fld"><span class="lbl">Volume</span><span class="vol">'+ic('mute')+'<input type="range" min="5" max="100" step="5" value="'+AU.vol+'" data-vol aria-label="Volume">'+ic('vol')+'</span></label></section>';
+}
+document.addEventListener('input',e=>{if(!e.target.matches('[data-vol]'))return;AU.vol=+e.target.value;auSave();auInit();auLevels();sfx('scrub',Math.round(AU.vol/12));});
 
 /* ===== Layar: Beranda, Catat (pencatat waktu + formulir), detail latihan ===== */
 const ui={view:'beranda',catat:{type:'lari',mode:'timer',draft:null},hist:{tab:'daftar',type:'all',range:'all',from:'',to:'',month:null,day:null,metric:'jarak',weeks:8},prog:{tab:'jadwal',ws:null}};
@@ -1683,7 +1838,7 @@ function mountPath(sel,pick){
   let at=Math.max(0,ws.findIndex(w=>today()<=w.b));if(today()>ws[ws.length-1].b)at=ws.length-1;
   if(pick&&ui.prog.ws){const a=dstr(addDays(ui.prog.ws,3)),i=ws.findIndex(w=>a>=w.a&&a<=w.b);if(i>=0)at=i;}
   pathApi=mountCourse(host,ws,{at:pos,sel:at,quietSel:!pick,h:w=>pick?(w<520?170:190):w<520?190:w<900?220:250,top:42,label:'Pilih minggu program',value:w=>(LANG==='en'?'Week ':'Minggu ')+w.w+', '+nf1.format(w.km)+' km',
-    onSel:w=>{if(out)out.innerHTML=weekRead(w,ws.length,!pick);},
+    onSel:(w,i,quiet)=>{if(!quiet)sfx('scrub',Math.round(w.km/3));if(out)out.innerHTML=weekRead(w,ws.length,!pick);},
     onPick:pick?w=>{ui.prog.ws=startOfWeek(pdate(w.w===1?w.a:dstr(addDays(pdate(w.a),2))));renderProgram();const i=$('#prog-path input');if(i)i.focus({preventScroll:true});}:null});
   if(pathApi&&fresh){pathApi.setProg(0);whenSeen(host,()=>pathApi&&pathApi.runTo(pos,1100));}
 }
@@ -1786,7 +1941,7 @@ function mountForm(host,w,cfg){
       keys.forEach(k=>{const nm={date:'date',dur:'h',dist:'dist',steps:'steps',kcal:'kcal'}[k],inp=form.elements[nm];if(inp)inp.setAttribute('aria-invalid','true');});
       sum.hidden=false;sum.textContent='Ada '+keys.length+' isian yang perlu diperbaiki. Lihat pesan berwarna merah di bawah.';
       try{form.elements[first].focus();form.elements[first].scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'});}catch(e){}
-      buzz(30);return;
+      buzz(30);sfx('error');return;
     }
     sum.hidden=true;
     if(r.warn){const ok=await confirmBox({title:'Periksa lagi angkanya',msg:r.warn,ok:'Tetap simpan',cancel:'Perbaiki'});if(!ok)return;}
@@ -1846,18 +2001,18 @@ function keepAwake(on){
     else if(wl){wl.release();wl=null;}
   }catch(e){}
 }
-function tStart(){TS={...TS,active:true,running:true,act:ui.catat.type,startedAt:Date.now(),acc:0,startDate:today(),review:null};saveTimer();beep(880,.15);buzz(40);keepAwake(true);renderCatat();toast('Pencatat waktu dimulai. Semangat!');}
-function tPause(){TS.acc=elapsedMs();TS.running=false;saveTimer();beep(520,.1);buzz(20);renderCatat();}
-function tResume(){TS.startedAt=Date.now();TS.running=true;saveTimer();beep(760,.1);buzz(20);renderCatat();}
+function tStart(){TS={...TS,active:true,running:true,act:ui.catat.type,startedAt:Date.now(),acc:0,startDate:today(),review:null};saveTimer();sfx('start');musicSync();buzz(40);keepAwake(true);renderCatat();toast('Pencatat waktu dimulai. Semangat!');}
+function tPause(){TS.acc=elapsedMs();TS.running=false;saveTimer();sfx('pause');buzz(20);renderCatat();}
+function tResume(){TS.startedAt=Date.now();TS.running=true;saveTimer();sfx('on');buzz(20);renderCatat();}
 function tFinish(){
   const sec=Math.round(elapsedMs()/1000);
   TS.review={type:TS.act,date:TS.startDate||today(),durationSec:sec>0?sec:null,source:'timer'};
-  TS.active=false;TS.running=false;TS.acc=0;saveTimer();keepAwake(false);beep(520,.25);buzz([60,40,60]);renderCatat();
+  TS.active=false;TS.running=false;TS.acc=0;saveTimer();keepAwake(false);sfx('finish');musicSync();buzz([60,40,60]);renderCatat();
 }
 async function tCancel(){
   const ok=await confirmBox({title:'Batalkan sesi ini?',msg:'Waktu yang sudah berjalan tidak akan disimpan.',ok:'Batalkan sesi',cancel:'Lanjut latihan',danger:true});
   if(!ok)return;
-  TS={...TS,active:false,running:false,acc:0,review:null};saveTimer();keepAwake(false);renderCatat();toast('Sesi dibatalkan.');
+  TS={...TS,active:false,running:false,acc:0,review:null};saveTimer();keepAwake(false);musicSync();renderCatat();toast('Sesi dibatalkan.');
 }
 
 function goalSnap(){const l=weekList(startOfWeek(new Date()));return S.goals.map(g=>goalVal(g,l)>=g.target);}
@@ -1873,7 +2028,7 @@ function commitWorkout(v,w0,source){
   const lvNow=levelInfo(),lvUp=lvNow.i>lv0;
   TS.review=null;saveTimer();ui.catat.draft=null;
   const after=goalSnap(),newly=S.goals.filter((g,i)=>after[i]&&!before[i]&&w.date>=dstr(startOfWeek(new Date())));
-  beep(784,.18);buzz([40,30,80]);confetti(newly.length>0||firstEver||prs.length>0||lvUp);
+  sfx(newly.length>0||firstEver||prs.length>0||lvUp?'fanfare':'success');buzz([40,30,80]);confetti(newly.length>0||firstEver||prs.length>0||lvUp);
   const T=typeOf(w.type);
   const lines=[['Jenis',esc(T.label)+(w.kind?' · '+U(w.kind):'')],['Tanggal',esc(dateLabel(w.date))]];
   if(w.durationSec)lines.push(['Durasi',fmtDur(w.durationSec)]);
@@ -2276,7 +2431,7 @@ function renderProfil(){
    '<section class="card"><div class="card-h"><h2>Lencana</h2><span class="pill">'+bg.filter(b=>b.got).length+'/'+bg.length+'</span></div><div class="badges">'+bg.map((b,i)=>'<div class="badge'+(b.got?' got':'')+'" style="--bc:var('+['--s-lari','--s-race','--s-badminton','--s-jalan','--s-renang','--s-kekuatan','--s-gold','--s-sepeda'][i%8]+')"><span class="bi">'+ic(['run','flame','star','pin','mount','dumbbell','target','cal'][i%8])+'</span><b>'+esc(b.t)+'</b><small>'+(b.got?'Diraih':esc(b.p))+'</small></div>').join('')+'</div><p class="calc-note">Lencana dihitung otomatis dari latihan sungguhan. Tujuannya menyemangati, bukan menilai.</p></section>'+
    syncCardHTML()+'</div><div class="prof-c">'+
    '<section class="card"><div class="card-h"><h2>Bahasa</h2></div><div class="seg" role="radiogroup" aria-label="Bahasa">'+[['id','Bahasa Indonesia'],['en','English']].map(t=>'<button type="button" role="radio" aria-checked="'+(LANG===t[0])+'" class="'+(LANG===t[0]?'on':'')+'" data-act="setLang" data-l="'+t[0]+'" lang="'+t[0]+'" data-u>'+t[1]+'</button>').join('')+'</div></section>'+
-   '<section class="card"><div class="card-h"><h2>Tampilan dan suara</h2></div><div class="seg three" role="radiogroup" aria-label="Tema">'+[['auto','Otomatis','sun'],['light','Terang','sun'],['dark','Gelap','moon']].map(t=>'<button type="button" role="radio" aria-checked="'+(th===t[0])+'" class="'+(th===t[0]?'on':'')+'" data-act="theme" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><label class="row-sw"><span>Suara dan getar saat mulai dan selesai<small>Hanya bunyi singkat, tanpa notifikasi.</small></span><span class="switch"><input type="checkbox" data-chg="sound"'+(S.profile.sound?' checked':'')+'><span></span></span></label></section>'+
+   '<section class="card"><div class="card-h"><h2>Tampilan</h2></div><div class="seg three" role="radiogroup" aria-label="Tema">'+[['auto','Otomatis','sun'],['light','Terang','sun'],['dark','Gelap','moon']].map(t=>'<button type="button" role="radio" aria-checked="'+(th===t[0])+'" class="'+(th===t[0]?'on':'')+'" data-act="theme" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div></section>'+audioCardHTML()+
    '<section class="card"><div class="card-h"><h2>Pengingat</h2><button class="btn soft sm" type="button" data-act="remAdd">'+ic('plus')+'Tambah</button></div>'+rem+
      '<p class="calc-note">Pengingat berbunyi saat PacePath terbuka. Notifikasi sistem hanya dikirim bila kamu mengizinkannya, dan aplikasi web tidak bisa mengingatkan saat tertutup. Untuk itu, pakai alarm bawaan ponsel. Status: <b>'+({unset:'belum diatur',granted:'notifikasi diizinkan',denied:'notifikasi ditolak, hanya di dalam aplikasi',inapp:'hanya di dalam aplikasi'}[S.notif]||'belum diatur')+'</b>.</p>'+(S.reminders.length?'<button class="btn ghost sm" type="button" data-act="remTest">Uji pengingat sekarang</button>':'')+'</section>'+
    '<section class="card"><div class="card-h"><h2>Data dan privasi</h2></div><ul class="plist"><li>Data tersimpan di perangkat ini. Salinannya hanya dikirim ke server PacePath (Supabase) jika kamu masuk untuk sinkronisasi.</li><li>Izin lokasi tidak diminta. Izin notifikasi hanya diminta saat kamu menyalakan pengingat.</li></ul><div class="stack-s"><button class="btn outline left" type="button" data-act="exportData">'+ic('copy')+'<span>Ekspor data (JSON atau CSV)</span></button><button class="btn outline left" type="button" data-act="importData">'+ic('undo')+'<span>Pulihkan dari hasil ekspor</span></button>'+(hasDemo()?'<button class="btn outline left" type="button" data-act="removeDemo">'+ic('trash')+'<span>Hapus data contoh</span></button>':'')+'<button class="btn danger-o left" type="button" data-act="wipe">'+ic('trash')+'<span>Hapus semua data saya</span></button></div></section>'+
@@ -2327,7 +2482,7 @@ function fireReminder(r){
   const rest=r.kind==='istirahat',title=rest?'Hari istirahat':'Waktunya latihan',body=r.label||(rest?'Beri tubuhmu waktu untuk pulih.':'Sepatu sudah siap?');
   const b=$('#banner');
   b.innerHTML='<div class="bn" role="alert"><span class="wic" style="--tc:var(--accent)">'+ic('bell')+'</span><span class="wmain"><b>'+esc(title)+'</b><span>'+esc(body)+'</span></span>'+(rest?'':'<button class="btn primary sm" type="button" data-act="bannerGo">Mulai</button>')+'<button class="icon-btn sm" type="button" data-act="bannerClose" aria-label="Tutup pengingat">'+ic('x')+'</button></div>';
-  b.hidden=false;beep(740,.2);buzz([80,40,80]);
+  b.hidden=false;sfx('bell');buzz([80,40,80]);
   if(S.notif==='granted'){try{new Notification('PacePath · '+title,{body});}catch(e){}}
 }
 function exportCSV(){
@@ -2419,11 +2574,12 @@ function openOnboarding(){
     if(prog&&(!v||v<=today())){$('[data-err="race"]',s.el).textContent='Pilih tanggal setelah hari ini.';return;}
     S.profile.name=E.n.value.trim();S.profile.onboarded=true;
     if(prog)installProgram(v);else{S.programId='dihapus';save();}
-    s.close();fxFresh=true;rerender();fxFresh=false;beep(660,.12);
+    s.close();fxFresh=true;rerender();fxFresh=false;sfx('success');
   });
 }
 const ACTIONS={
   go:el=>go(el.dataset.v),
+  audio:auToggle,
   toggleTheme:()=>{S.profile.theme=isDark()?'light':'dark';save();applyTheme();if(ui.view==='profil')rerender();},
   theme:el=>{S.profile.theme=el.dataset.t;save();applyTheme();rerender();},
   startTimerHome:()=>{if(!(TS.active||TS.review)){ui.catat.mode='timer';}go('catat');},
@@ -2478,7 +2634,8 @@ document.addEventListener('change',async e=>{
   if(k==='range'){ui.hist.range=el.value;renderHistory();}
   else if(k==='from'){ui.hist.from=el.value;renderHistory();}
   else if(k==='to'){ui.hist.to=el.value;renderHistory();}
-  else if(k==='sound'){S.profile.sound=el.checked;save();if(el.checked)beep(660,.1);}
+  else if(k==='sound'){S.profile.sound=el.checked;save();if(el.checked){lastFx=0;sfx('on');}}
+  else if(k==='music'){AU.music=el.checked;auSave();if(AU.music)auUnlock();musicSync();}
   else if(k==='remToggle'){
     const r=S.reminders.find(x=>x.id===el.dataset.id);if(!r)return;
     if(el.checked){if(!(await ensureConsent())){el.checked=false;return;}}
@@ -2499,13 +2656,14 @@ function init(){
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyTheme());}catch(e){}
   setInterval(tick,250);setInterval(reminderTick,15000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();reminderTick();}});
+  auBtn();if(!auOff()&&navigator.userActivation&&navigator.userActivation.hasBeenActive)auUnlock();
   if(!DEMO&&!S.profile.onboarded)openOnboarding();
   else if(!DEMO&&RACEQ)setTimeout(openAddProgram,500);
   if(DEMO){const b=$('#demo-bar');b.hidden=false;if(EMBED)b.lastElementChild.remove();}
   const fs=$('#fs-btn');if(!document.fullscreenEnabled)fs.remove();else{fs.innerHTML=ic('full');document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;fs.innerHTML=ic(on?'unfull':'full');fs.setAttribute('aria-label',on?'Keluar dari layar penuh':'Layar penuh');});}
   let rw=innerWidth,rt=0;window.addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(ui.view==='riwayat'&&ui.hist.tab==='kemajuan')mountCharts($('#v-riwayat'));},160);});
   if(!storageOK)toast('Penyimpanan di perangkat ini tidak tersedia. Data hanya bertahan selama halaman terbuka.',{long:true});
-  window.__fittrack={S:()=>S,go,save:()=>save(),syncNow:()=>syncNow(true)};
+  window.__fittrack={audio:{FX,AU,fxLog,renderMusic,init:auInit,state:()=>[AC&&AC.state,!!mSrc]},S:()=>S,go,save:()=>save(),syncNow:()=>syncNow(true)};
 }
 
 
@@ -2825,7 +2983,7 @@ Object.assign(ACTIONS,{
   toTop:()=>{try{mainEl.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});}catch(e){mainEl.scrollTop=0;}},
   nextQuote:el=>{
     let q;do{q=QUOTES[Math.floor(Math.random()*QUOTES.length)];}while(q===el.dataset.q&&QUOTES.length>1);
-    el.dataset.q=q;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');el.textContent=q;beep(520,.05);
+    el.dataset.q=q;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');el.textContent=q;
   }
 });
 {const b=$('#lang-btn');if(b)b.textContent=LANG==='en'?'EN':'ID';}
