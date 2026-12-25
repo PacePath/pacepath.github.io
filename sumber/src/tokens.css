@@ -1,0 +1,53 @@
+/* Token bersama halaman depan & aplikasi. Dominan putih, aksen biru, marun hanya untuk garis finis. */
+:root{
+  --bg:#FFFFFF;--canvas:#F4F7FD;--surface:#FFFFFF;--surface2:#EBF1FC;--ink:#0A1633;--muted:#53607F;--line:#E0E7F4;
+  --accent:#1857E8;--accent-ink:#FFFFFF;--navy:#0B2A72;--soft:#D3E1FF;--block:#1857E8;--block2:#0B2A72;
+  --race:#B3173F;--gold:#8F5B00;--ok:#0F7257;--danger:#B3261E;
+  --t-lari:#1857E8;--t-jalan:#08806A;--t-sepeda:#BF5209;--t-kekuatan:#6B3FD4;--t-peregangan:#357C39;--t-renang:#067AA3;--t-lain:#52628A;--t-badminton:#C02463;
+  --f:'Jakarta',system-ui,'Segoe UI',Roboto,sans-serif;--fn:'Archivo','Arial Narrow',system-ui,sans-serif;--brand:#7A1230;
+  --lift:0 18px 48px -18px rgba(10,42,107,.35);
+  --e:cubic-bezier(.2,.8,.2,1);
+  /* warna pekat untuk bidang berteks putih, sama di mode terang dan gelap */
+  --s-lari:#1857E8;--s-jalan:#08806A;--s-sepeda:#BF5209;--s-kekuatan:#6B3FD4;--s-peregangan:#357C39;--s-renang:#067AA3;--s-lain:#52628A;--s-badminton:#C02463;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#071229;--canvas:#0A1833;--surface:#0D1E40;--surface2:#16305F;--ink:#FFFFFF;--muted:#C9D7F2;--line:#264679;
+  --accent:#8DB8FF;--accent-ink:#04122E;--navy:#DCE8FF;--soft:#1E3F7E;--block:#1D4FB8;--block2:#0F2A5E;
+  --c-done:#4C82E6;--brand:#FF9DB3;--race:#FF9DB3;--gold:#F0C35A;--ok:#6FE0BD;--danger:#FFA39B;
+  --t-lari:#8DB8FF;--t-jalan:#6FE0C6;--t-sepeda:#FFB77A;--t-kekuatan:#C4AEFF;--t-peregangan:#9BE39F;--t-renang:#74D8F5;--t-lain:#C9D7F2;--t-badminton:#FF9DC4;
+  --lift:0 18px 48px -14px rgba(0,0,0,.7);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#071229;--canvas:#0A1833;--surface:#0D1E40;--surface2:#16305F;--ink:#FFFFFF;--muted:#C9D7F2;--line:#264679;
+  --accent:#8DB8FF;--accent-ink:#04122E;--navy:#DCE8FF;--soft:#1E3F7E;--block:#1D4FB8;--block2:#0F2A5E;
+  --c-done:#4C82E6;--brand:#FF9DB3;--race:#FF9DB3;--gold:#F0C35A;--ok:#6FE0BD;--danger:#FFA39B;
+  --t-lari:#8DB8FF;--t-jalan:#6FE0C6;--t-sepeda:#FFB77A;--t-kekuatan:#C4AEFF;--t-peregangan:#9BE39F;--t-renang:#74D8F5;--t-lain:#C9D7F2;--t-badminton:#FF9DC4;
+  --lift:0 18px 48px -14px rgba(0,0,0,.7);color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+.lg-d{display:none!important}
+:root[data-theme="dark"] .lg-l{display:none!important}
+:root[data-theme="dark"] .lg-d{display:block!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-l{display:none!important}:root:not([data-theme="light"]) .lg-d{display:block!important}}
+.wm{font:800 23px/1 var(--f);font-stretch:112%;letter-spacing:-.035em;display:flex}
+.wm .w1{color:var(--brand)}.wm .w2{color:var(--navy)}
+
+/* profil rute program: tinggi = kilometer lari per minggu */
+.course{position:relative}
+.course svg{display:block;width:100%;height:auto;overflow:visible}
+.g0{stop-color:var(--accent)}.g1{stop-color:var(--navy)}.g2{stop-color:var(--race)}
+.course .c-ridge{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.course .c-road{fill:none;stroke:var(--surface);stroke-width:2;stroke-dasharray:9 9;stroke-linecap:round;opacity:.9}
+.course .c-div{stroke:var(--surface);stroke-width:2}
+.course .c-base{stroke:var(--line);stroke-width:2}
+.course text{font:600 13px var(--f);fill:var(--muted)}
+.course text.on{fill:var(--ink);font-weight:750}
+.course .c-pin{fill:var(--race)}
+.course .c-pinh{fill:var(--bg)}
+.course .c-me{fill:var(--bg);stroke:var(--accent);stroke-width:5}
+.course .c-hair{stroke:var(--ink);stroke-width:1.5}
+.course .c-dot{fill:var(--ink);stroke:var(--bg);stroke-width:3}
+.course .c-sel{transition:opacity .2s}
+.course input{position:absolute;top:0;margin:0;height:100%;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;min-height:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.course input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:160px}
+.course input::-webkit-slider-runnable-track{height:100%}
+.course:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:6px;border-radius:8px}

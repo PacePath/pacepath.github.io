@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>
+/* Dibuka dari aplikasi terpasang (APK atau layar utama): langsung ke aplikasi. */
+(function(){try{if(window.Capacitor||window.androidBridge||navigator.standalone||matchMedia('(display-mode: standalone)').matches||/^#(beranda|program|catat|riwayat|profil)$/.test(location.hash))location.replace('app/'+location.hash);}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PacePath: pencatat latihan dan program half marathon 30 minggu</title>
+<meta name="description" content="Catat lari dan latihan, ikuti jadwal half marathon 30 minggu yang dihitung mundur dari tanggal lombamu, dan lihat kemajuanmu. Langsung di browser, tanpa iklan.">
+<link rel="canonical" href="https://pacepath.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PacePath">
+<meta property="og:title" content="PacePath: tiga puluh minggu menuju garis finis">
+<meta property="og:description" content="Pencatat latihan dan program half marathon 30 minggu, langsung di browser.">
+<meta property="og:url" content="https://pacepath.github.io/"><meta property="og:image" content="https://pacepath.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#071229" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/webp;base64,__LOGO_MARK__">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<a class="skip" href="#isi" data-en="Skip to content">Lewati ke isi</a>
+<div class="run" aria-hidden="true"><i></i></div>
+<header class="top">
+  <a class="brand" href="./" aria-label="PacePath"><img class="lg-l" alt="" width="44" height="40" src="data:image/webp;base64,__LOGO_MARK__"><img class="lg-d" alt="" width="44" height="40" src="data:image/webp;base64,__LOGO_MARK_DARK__"><span class="wm"><b class="w1">Pace</b><b class="w2">Path</b></span></a>
+  <nav aria-label="Menu"><a href="#fitur" data-en="Features">Fitur</a><a href="#program" data-en="Program">Program</a><a href="#pasang" data-en="Install">Pasang</a></nav>
+  <div class="top-r"><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button><a class="b b1" href="app/" data-en="Open the app">Buka aplikasi</a></div>
+</header>
+
+<main id="isi">
+<section class="hero">
+  <div class="wrap">
+    <h1 data-en="Thirty weeks to&nbsp;the finish&nbsp;line.">Tiga puluh minggu menuju garis&nbsp;finis.</h1>
+    <div class="hero-2">
+      <div>
+        <p class="lead" data-en="PacePath plans your half marathon, logs every workout, and shows how far you have come. It runs right in the browser, no sign-up needed.">PacePath menyusun jadwal half marathon, mencatat tiap latihan, dan menunjukkan sejauh apa kamu sudah melangkah. Langsung di browser, tanpa harus mendaftar.</p>
+        <div class="cta"><a class="b b1 big" href="app/" data-en="Open the app">Buka aplikasi</a><a class="b b2 big" href="app/?demo=1" data-en="See it with sample data">Lihat dengan data contoh</a></div>
+      </div>
+      <p class="now" aria-live="off"><span class="now-n"><b id="r-km">0</b> km</span><span id="r-w"></span><span id="r-p"></span></p>
+    </div>
+  </div>
+  <div id="rute"></div>
+  <div class="wrap"><p class="cap" data-en="The height is the running distance planned for each week. Slide along the route to look inside.">Tinggi rute adalah jarak lari yang direncanakan tiap minggu. Geser untuk melihat isinya.</p></div>
+</section>
+
+<section class="stage wrap">
+  <h2 data-en="Know what today asks of you, the moment you open it.">Begitu dibuka, kamu tahu harus latihan apa hari ini.</h2>
+  <div class="devices">
+    <figure class="desk"><img data-shot="home-d" width="1440" height="900" alt="Dasbor PacePath di laptop: latihan hari ini, jadwal minggu ini, dan profil rute menuju hari lomba" loading="lazy"></figure>
+    <div class="phone"><img data-shot="home-m" width="390" height="800" alt="" loading="lazy"><div id="live"></div></div>
+  </div>
+  <p class="cap live-cap" data-en="The phone is the real app, filled with sample data. Go ahead, tap it.">Ponsel itu aplikasi sungguhan berisi data contoh. Silakan ketuk.</p>
+</section>
+
+<section class="feat wrap" id="fitur">
+  <article>
+    <div><h3 data-en="Two taps to start">Dua ketukan untuk mulai</h3><p data-en="Open Log, press Start. The timer stays accurate even when the screen locks. Already finished? Type in the duration and distance, and the pace is worked out for you.">Buka Catat, tekan Mulai. Pencatat waktu tetap akurat walau layar terkunci. Sudah selesai lari? Isi durasi dan jaraknya, pace dihitung otomatis.</p></div>
+    <figure><img data-shot="catat" width="1104" height="620" alt="Layar Catat latihan dengan pilihan aktivitas dan pencatat waktu" loading="lazy"></figure>
+  </article>
+  <article>
+    <div><h3 data-en="A schedule counted back from race day">Jadwal yang mundur dari hari lomba</h3><p data-en="Enter your race date and the 204 sessions fall into place. Something came up? Move a session, skip it, or turn the day into rest.">Masukkan tanggal lomba, lalu 204 sesi tersusun sendiri. Ada halangan? Pindahkan, lewati, atau jadikan hari istirahat.</p></div>
+    <figure><img data-shot="jadwal" width="1104" height="620" alt="Jadwal satu minggu dengan status tiap sesi" loading="lazy"></figure>
+  </article>
+  <article>
+    <div><h3 data-en="Progress you can read at a glance">Kemajuan yang terbaca sekilas</h3><p data-en="Compare this week with the last, follow distance, duration and pace over 12 weeks, and open any date on the calendar.">Bandingkan minggu ini dengan minggu lalu, ikuti jarak, durasi, dan pace selama 12 minggu, atau buka tanggal mana pun di kalender.</p></div>
+    <figure><img data-shot="maju" width="1104" height="620" alt="Perbandingan mingguan dan grafik jarak" loading="lazy"></figure>
+  </article>
+</section>
+
+<section class="prog wrap" id="program">
+  <h2 data-en="What the 30 weeks look like">Isi program 30 minggu</h2>
+  <p class="lead" data-en="Three runs a week on average, plus strength work and badminton as cross-training. Every session can be changed.">Rata-rata tiga kali lari per minggu, ditambah latihan kekuatan dan badminton sebagai latihan silang. Semua sesi bisa diubah.</p>
+  <div class="tbl"><table>
+    <thead><tr><th data-en="Phase">Fase</th><th data-en="Weeks">Minggu</th><th data-en="Running per week">Lari per minggu</th><th data-en="Longest run">Lari terjauh</th><th data-en="Focus">Fokus</th></tr></thead>
+    <tbody id="fase"></tbody>
+  </table></div>
+</section>
+
+<section class="plan wrap" id="rencana">
+  <h2 data-en="Try it with your own race">Coba dengan lombamu sendiri</h2>
+  <div class="plan-g">
+    <div class="plan-in">
+      <label><span data-en="Race date">Tanggal lomba</span><input type="date" id="p-date"></label>
+      <label><span data-en="Finish time you want">Waktu finis yang kamu incar</span><output id="p-time"></output><input type="range" id="p-rng" min="90" max="210" step="1" value="155"></label>
+      <a class="b b1 big" id="p-go" href="app/" data-en="Use this date">Pakai tanggal ini</a>
+    </div>
+    <div class="plan-out" aria-live="polite">
+      <p><span data-en="First session">Latihan pertama</span><b id="p-start"></b></p>
+      <p><span data-en="Today you would be">Posisimu hari ini</span><b id="p-now"></b></p>
+      <p><span data-en="Pace to hold">Pace yang perlu dijaga</span><b id="p-pace"></b></p>
+    </div>
+  </div>
+  <div id="p-rute"></div>
+  <p class="cap" data-en="Pace is the finish time divided by 21.1 km. The sessions themselves were written for a 2:30 to 2:40 finish.">Pace adalah waktu finis dibagi 21,1 km. Latihannya sendiri disusun untuk finis 2:30 sampai 2:40.</p>
+</section>
+
+<section class="honest">
+  <div class="wrap">
+    <h2 data-en="Your numbers, not guesses.">Angkamu sendiri, bukan tebakan.</h2>
+    <ul>
+      <li><b data-en="Calories stay empty">Kalori dibiarkan kosong</b><span data-en="until you fill them in from your watch. PacePath never estimates them.">sampai kamu mengisinya dari jam tangan. PacePath tidak memperkirakannya.</span></li>
+      <li><b data-en="Location is never requested">Lokasi tidak pernah diminta</b><span data-en="You type the route name yourself, so there is no trail of where you run.">Nama rute kamu tulis sendiri, jadi tidak ada jejak tempat larimu.</span></li>
+      <li><b data-en="Logged and computed are labelled">Dicatat dan dihitung dibedakan</b><span data-en="so you always know which numbers came from you and which came from the app.">supaya jelas mana angka darimu dan mana hasil hitungan aplikasi.</span></li>
+      <li><b data-en="Data stays on your device">Data tinggal di perangkatmu</b><span data-en="It is only copied to the PacePath account you sign in to. Export or delete it at any time.">Salinannya hanya dikirim jika kamu masuk ke akun PacePath. Bisa diekspor atau dihapus kapan saja.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="inst wrap" id="pasang">
+  <h2 data-en="Put it on your home screen">Pasang di perangkatmu</h2>
+  <div class="ways">
+    <div><h3>Android</h3><ol><li data-en="Open the app in Chrome.">Buka aplikasi di Chrome.</li><li data-en="Tap the ⋮ menu.">Ketuk menu ⋮.</li><li data-en="Choose Install app.">Pilih Pasang aplikasi.</li></ol><p><button class="b b2" id="pwa" type="button" hidden data-en="Install now">Pasang sekarang</button><a class="lnk" href="https://github.com/PacePath/pacepath.github.io/releases/latest/download/PacePath.apk" data-en="Or download the APK">Atau unduh APK</a></p></div>
+    <div><h3>iPhone</h3><ol><li data-en="Open the app in Safari.">Buka aplikasi di Safari.</li><li data-en="Tap the Share button.">Ketuk tombol Bagikan.</li><li data-en="Choose Add to Home Screen.">Pilih Tambah ke Layar Utama.</li></ol></div>
+    <div><h3 data-en="Laptop">Laptop</h3><ol><li data-en="Open the app in Chrome or Edge.">Buka aplikasi di Chrome atau Edge.</li><li data-en="Click the install icon in the address bar.">Klik ikon pasang di bilah alamat.</li><li data-en="PacePath opens in its own window.">PacePath terbuka di jendelanya sendiri.</li></ol></div>
+  </div>
+  <p class="cap" data-en="Once opened, PacePath also works without an internet connection. Available in Indonesian and English, light and dark.">Setelah sekali dibuka, PacePath tetap jalan tanpa internet. Tersedia dalam bahasa Indonesia dan Inggris, mode terang dan gelap.</p>
+</section>
+
+<section class="end wrap">
+  <h2 data-en="Week one starts whenever you do.">Minggu pertama mulai kapan pun kamu siap.</h2>
+  <a class="b b1 big" href="app/" data-en="Open the app">Buka aplikasi</a>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p data-en="PacePath is not a medical tool and does not replace advice from a health professional.">PacePath bukan alat medis dan tidak menggantikan saran tenaga kesehatan.</p>
+  <p><a href="https://github.com/PacePath/pacepath.github.io/issues" data-en="Report a problem">Laporkan masalah</a><span>© 2026 PacePath</span></p>
+</div></footer>
+<script>
+__JS__
+</script>
+</body>
+</html>
